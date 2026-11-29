@@ -113,7 +113,7 @@ hl.bind("SUPER + N", function()
  		hl.exec_cmd("obsidian")
  	end
 end)
-hl.bind("SUPER + 1", hl.dsp.exec_cmd("zen-browser"))
+hl.bind("SUPER + 1", hl.dsp.exec_cmd("/usr/bin/ardia"))
 hl.bind("SUPER + 3", hl.dsp.exec_cmd("gtk-launch t3code"))
 hl.bind("SUPER + 9", hl.dsp.exec_cmd("flatpak run com.spotify.Client"))
 hl.bind("SUPER + 7", hl.dsp.exec_cmd("steam"))
