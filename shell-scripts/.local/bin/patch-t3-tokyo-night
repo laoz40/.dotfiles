@@ -12,6 +12,11 @@ import sys
 import tempfile
 
 
+ENGINE_PATTERN = re.compile(
+    rb'(var \w+=)`(?:highlights|shiki-js)`(,\w+=new Map;function)'
+)
+
+
 def patch_bundle(name, contents):
     if name.startswith('diffRendering-') and name.endswith('.js'):
         contents = contents.replace(b'dark:`pierre-dark`', b'dark:`tokyo-night`')
@@ -19,16 +24,12 @@ def patch_bundle(name, contents):
         contents = contents.replace(b'=`t3-light`', b'=`github-light`')
         if b'dark:`tokyo-night`' not in contents:
             raise RuntimeError('Could not find the diff theme selection')
-    if name.startswith('main-') and name.endswith('.js'):
-        contents, count = re.subn(
-            rb'(var \w+=)`(?:highlights|shiki-js)`(,\w+=new Map;function)',
-            rb'\1`shiki-js`\2', contents,
-        )
-        if count != 1:
-            raise RuntimeError('Could not find the shared syntax highlighter selection')
+    # Chunk splitting can move the shared syntax highlighter out of main-*.js.
+    contents, engine_count = ENGINE_PATTERN.subn(rb'\1`shiki-js`\2', contents)
     # Inline diff previews also select the engine explicitly.
-    return contents.replace(b'preferredHighlighter:`highlights`',
-                            b'preferredHighlighter:`shiki-js`')
+    contents = contents.replace(b'preferredHighlighter:`highlights`',
+                                b'preferredHighlighter:`shiki-js`')
+    return contents, engine_count
 
 
 def patch_asar(path):
@@ -40,19 +41,25 @@ def patch_asar(path):
     for part in 'apps/server/dist/client/assets'.split('/'):
         assets = assets['files'][part]
     replacements = {}
-    found_diff = found_engine = False
+    found_diff = False
+    engine_matches = 0
     for name, entry in assets['files'].items():
         if not name.endswith('.js'):
             continue
         position = base + int(entry['offset'])
         contents = data[position:position + entry['size']]
-        patched = patch_bundle(name, contents)
+        patched, engine_count = patch_bundle(name, contents)
         found_diff |= name.startswith('diffRendering-')
-        found_engine |= name.startswith('main-')
+        engine_matches += engine_count
         if patched != contents:
             replacements[id(entry)] = patched
-    if not (found_diff and found_engine):
-        raise RuntimeError('Could not find the diff viewer and shared highlighter')
+    if not found_diff:
+        raise RuntimeError('Could not find the diff viewer bundle')
+    if engine_matches != 1:
+        raise RuntimeError(
+            f'Could not find the shared syntax highlighter selection '
+            f'(found {engine_matches} matches)'
+        )
     if not replacements:
         return False
 
