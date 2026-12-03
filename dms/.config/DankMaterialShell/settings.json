@@ -140,7 +140,8 @@
   "mediaExcludePlayers": [
     "chromium",
     "zen",
-    "helium"
+    "helium",
+    "ardia"
   ],
   "appIdSubstitutions": [],
   "centeringMode": "geometric",
