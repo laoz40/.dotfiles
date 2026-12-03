@@ -12,18 +12,45 @@ import sys
 import tempfile
 
 
+JS_IDENTIFIER = rb'[$A-Za-z_][$\w]*'
 ENGINE_PATTERN = re.compile(
-    rb'(var \w+=)`(?:highlights|shiki-js)`(,\w+=new Map;function)'
+    rb'(var ' + JS_IDENTIFIER + rb'=)`(?:highlights|shiki-js)`(,'
+    + JS_IDENTIFIER + rb'=new Map;function)'
 )
+DIFF_THEME_PATTERN = re.compile(
+    rb'(?P<themes>' + JS_IDENTIFIER + rb')=\{light:(?:'
+    + JS_IDENTIFIER + rb'|`github-light`),dark:`(?:pierre-dark|tokyo-night)`\}'
+)
+
+
+def patch_diff_themes(contents):
+    matches = list(DIFF_THEME_PATTERN.finditer(contents))
+    if len(matches) != 1:
+        raise RuntimeError(f'Could not find the diff theme selection (found {len(matches)} matches)')
+    theme = matches[0]
+    themes = theme['themes']
+    lookup = re.escape(themes) + rb'\[(?P=mode)\]'
+    selector = re.compile(
+        rb'(?P<function>function ' + JS_IDENTIFIER + rb'\((?P<mode>' + JS_IDENTIFIER + rb')\)\{)'
+        rb'(?:return ' + lookup + rb'|let (?P<palette>' + JS_IDENTIFIER + rb')='
+        + JS_IDENTIFIER + rb'\((?P=mode)\);if\(!(?P=palette)\)return ' + lookup
+        + rb';[^\n]*?,`zed`\)\)[^\n]*?,' + lookup + rb'\))\}'
+    )
+    # Shiki needs TextMate themes. The optional palette selector builds Zed themes.
+    contents, selector_count = selector.subn(
+        rb'\g<function>return ' + themes + rb'[\g<mode>]}', contents
+    )
+    if selector_count != 1:
+        raise RuntimeError(f'Could not find the diff palette selector (found {selector_count} matches)')
+    contents = DIFF_THEME_PATTERN.sub(
+        rb'\g<themes>={light:`github-light`,dark:`tokyo-night`}', contents, count=1
+    )
+    return contents.replace(b'dark:`pierre-dark`', b'dark:`tokyo-night`')
 
 
 def patch_bundle(name, contents):
     if name.startswith('diffRendering-') and name.endswith('.js'):
-        contents = contents.replace(b'dark:`pierre-dark`', b'dark:`tokyo-night`')
-        # The Shiki engine needs a TextMate light theme too. t3-light is Zed-only.
-        contents = contents.replace(b'=`t3-light`', b'=`github-light`')
-        if b'dark:`tokyo-night`' not in contents:
-            raise RuntimeError('Could not find the diff theme selection')
+        contents = patch_diff_themes(contents)
     # Chunk splitting can move the shared syntax highlighter out of main-*.js.
     contents, engine_count = ENGINE_PATTERN.subn(rb'\1`shiki-js`\2', contents)
     # Inline diff previews also select the engine explicitly.
