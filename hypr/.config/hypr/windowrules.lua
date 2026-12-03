@@ -26,7 +26,7 @@ hl.window_rule({
 -- Keep the main workspace apps full width even with additional columns open.
 hl.window_rule({
 	name = "full-width-workspace-apps",
-	match = { class = "^(zen.*|com\\.mitchellh\\.ghostty|com\\.t3tools\\.T3Code)$" },
+	match = { class = "^(zen.*|ardia|com\\.mitchellh\\.ghostty|com\\.t3tools\\.T3Code)$" },
 	scrolling_width = 1.0,
 })
 
