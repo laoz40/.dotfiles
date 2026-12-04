@@ -1163,5 +1163,6 @@
       "enabled": false
     }
   ],
-  "keepAwakeBlocksSleep": false
+  "keepAwakeBlocksSleep": false,
+  "appPickerViewMode": "grid"
 }
