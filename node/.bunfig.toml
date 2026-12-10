@@ -2,3 +2,5 @@
 # Bun uses seconds for minimumReleaseAge; 172800 = 48 hours.
 [install]
 minimumReleaseAge = 172800
+linker = "isolated"
+globalStore = true
