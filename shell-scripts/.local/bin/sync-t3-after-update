@@ -16,8 +16,8 @@ usage() {
 Usage: sync-t3-after-update [version | path-to-AppImage]
 
 After updating T3 from the in-app UI, run this to align:
-  Tokyo Night diff syntax, t3code.service (Tailscale), desktop entries, and the
-  t3code command wrapper, using the app-installed ~/.local/bin/t3 CLI.
+  t3code.service (Tailscale), desktop entries, and the t3code command wrapper,
+  using the app-installed ~/.local/bin/t3 CLI.
 
 Stale T3-generated CLI launchers are repointed to the selected AppImage and
 validated before replacement. Open the desktop app to install a missing CLI.
@@ -189,8 +189,6 @@ main() {
       exit 1
     fi
   fi
-
-  "$HOME/.local/bin/patch-t3-tokyo-night" "$appimage"
 
   echo "Writing $UNIT..."
   write_unit
