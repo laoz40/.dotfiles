@@ -178,8 +178,8 @@
   "monoFontFamily": "JetBrainsMono Nerd Font Mono",
   "textRenderType": 1,
   "textRenderQuality": 3,
-  "acLockTimeout": 60,
-  "acSuspendTimeout": 600,
+  "acLockTimeout": 600,
+  "acSuspendTimeout": 1800,
   "acPostLockMonitorTimeout": 0,
   "acMonitorTimeout": 0,
   "batteryNotifyLow": true,
@@ -231,7 +231,8 @@
           "id": "workspaceSwitcher",
           "enabled": true,
           "workspaceFollowFocus": true,
-          "workspaceFocusedBorderColor": "secondary"
+          "workspaceFocusedBorderColor": "secondary",
+          "workspaceIndicatorStyle": "pills"
         },
         {
           "id": "music",
@@ -600,7 +601,14 @@
           "id": "workspaceSwitcher",
           "enabled": true,
           "workspaceFollowFocus": true,
-          "workspaceFocusedBorderColor": "secondary"
+          "workspaceFocusedBorderColor": "secondary",
+          "workspaceIndicatorStyle": "pills",
+          "workspaceIndicatorCompact": false,
+          "workspaceIndicatorRoundness": -1,
+          "showWorkspaceIndex": false,
+          "showWorkspaceName": false,
+          "showWorkspaceApps": false,
+          "showOccupiedWorkspacesOnly": false
         },
         {
           "id": "music",
@@ -1164,5 +1172,7 @@
     }
   ],
   "keepAwakeBlocksSleep": false,
-  "appPickerViewMode": "grid"
+  "appPickerViewMode": "grid",
+  "m3ElevationEnabled": true,
+  "m3ElevationLightDirection": "top"
 }
