@@ -57,11 +57,6 @@ key = "prefix+ctrl+g"
 type = "pane"
 command = "lazygit"
 
-[[keys.command]]
-key = "prefix+ctrl+r"
-type = "plugin_action"
-command = "persiyanov.reviewr.toggle"
-
 [experimental]
 pane_history = false
 kitty_graphics = true
