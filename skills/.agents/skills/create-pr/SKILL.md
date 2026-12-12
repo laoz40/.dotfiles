@@ -6,69 +6,65 @@ argument-hint: "Optional notes about what the PR description should emphasize"
 
 # Create PR
 
-## Gather context
+## 1. Gather context
 
-1. Determine the source branch, base branch, title, and whether a PR already exists. Ask for any unknown details in one grouped question.
+1. Confirm head branch (`git branch --show-current`), base branch, and whether a PR already exists. Ask for unknown details in one grouped question.
+   - Standalone PR: repo default branch (`gh repo view --json defaultBranchRef --jq '.defaultBranchRef.name'`).
+   - Stacked PR: check `git reflog show <branch>`, `git merge-base`, and `gh pr list --state open`; base on the parent branch if stacked, or ask if ambiguous.
+2. Inspect the diff:
+   - `git status --short`
+   - `git log --oneline <base>..HEAD`
+   - `git diff --numstat <base>...HEAD`
+3. Read `.github/pull_request_template.md` (if present). Preserve its headings and order.
 
-### Determine the base branch
+## 2. Verify
 
-For standalone PRs, use the repository's default branch unless the user specifies another base. Determine the default branch with `gh repo view --json defaultBranchRef --jq '.defaultBranchRef.name'`. For stacked PRs, use the parent branch.
+1. Rebase onto `<base>` if behind and resolve conflicts.
+2. Discover repo checks from `AGENTS.md`, `CONTRIBUTING.md`, or `.github/workflows/*`. Run every check locally and fix failures before pushing.
+3. For visual/UI diffs, follow [SCREENSHOTS.md](SCREENSHOTS.md) before creating or updating the PR.
 
-- Check whether the branch was cut from another feature branch: `git reflog show <branch>` and `git merge-base` against candidate branches. The reflog entry where the branch was created names its starting commit.
-- Check for an existing stack: `gh pr list --state open` and look for an open PR whose head is a plausible parent branch. If found, base this PR on that branch.
-- If the intended base remains ambiguous, ask the user. Targeting the default branch when a PR should sit on a parent branch includes the whole stack in the diff.
+## 3. Write the PR
 
-The head is always the current working branch. Verify with `git branch --show-current` before creating. 2. Inspect the change before writing:
+- Write brief, plain prose in active voice: state concrete behavior using everyday verbs (add, fix, stop, drop, use) without buzzwords (enhance, leverage, streamline, ensure), filler, em dashes, or decorative emojis.
+- Use short complete sentences, sentence-case headings, and skip bold labels that restate the bullet.
 
-- `git status --short`
-- `git log --oneline <base>..HEAD`
-- `git diff --stat <base>...HEAD`
+### Title
 
-3. Find and read the repository PR template before making e.g.
-   - `.github/pull_request_template.md`
-   - contribution documentation
-4. If a template exists, preserve its headings and order. Do not add sections unless the template or user requests them.
+Conventional commit prefix (`feat:`, `fix:`, `refactor:`, etc.) followed by a plain outcome statement a colleague would say in standup (e.g. `fix: stop session expiry from logging users out mid-edit`).
 
-## Write the PR description
+### What
 
-- Use `unslop` skill for text that you write.
-- Prefer using `show-me` skill to communicate changes visually.
-- Skip all preambles and keep prose brief.
-- Describe behavior and boundaries, not file churn or vague claims such as “improves code quality.”
-- Follow each template heading's purpose.
-- Do not mention planning artifacts, temporary status, or future work unless the user requests them.
-- Use a simple conventional commit tag in the title e.g. feat:, fix:, refactor:
-- Write the title as a readable statement of what the PR does, the way a colleague would describe it in a standup.
-  - Lead with the change or outcome, not the area. "fix: stop session expiry from logging users out mid-edit", not "fix: session handling".
-  - Bad titles are inventory lists ("feat: add config, refactor auth, update tests"), area labels with no change ("refactor: core module"), or vague polish ("improve UX").
-  - Prefer verbs a human uses: add, fix, stop, drop, speed up, make. Avoid "leverage", "enhance", "streamline", "optimize" with no detail.
+- Plain-language overview of what changed so a reviewer gets the big picture at a glance. Describe behavior and outcomes in user/domain terms, leaving function names, types, CSS classes, and file paths for the diff.
+- Place all evidence directly here, immediately below the change it proves:
+  - **UI changes**: Before/After screenshot table (or After-only for brand-new screens).
+  - **Bug fixes**: Proof the fix works and prevents regression (repro check, test output).
+  - **Performance/refactors**: Benchmark or before/after numbers.
 
-### Writing the scope
+### Why
 
-- Write for a reader who has no prior context about the change or why.
-- Explain the affected workflows in simple terms.
-- Should be easy to scan for humans
+- Plain-language explanation of the concrete problem and why this change is needed.
 
-#### Show evidence if possible
+### Changes
 
-Concrete evidence that the change works. Show a before and after when you can.
+Include when the PR template has a Changes section or no template exists. Group by major change, not by function list. Give each group a heading, a one-line plain overview, and its edited files with `(+insertions / -deletions)` from `git diff --numstat`:
 
-- Screenshots are S-tier for changes involving UI. Read the **`pr-screenshots`** skill. **Attempt capture before `gh pr create`** when the diff is visual. This is part of verification, not optional polish.
-    - If capture fails after you tried, use execution-based evidence instead (test commands, output) and state what failed.
-- Execution-based evidence is A-tier when screenshots are not possible.
+```md
+### <Major change>
 
-### Writing the rationale
+One-line summary of the change.
 
-- Make the section a direct justification for the change.
-- Explain the concrete problem in the old code before you explain the solution.
+- `path/to/file.ts` (+42 / -18)
+- `path/to/other.tsx` (+15 / -3)
+```
 
-### Writing additional notes
+### Notes
+
+Include any rollout/migration caveats (evidence belongs in What) and a Merge Danger section:
 
 #### Merge Danger
 
-Describe whether it's a one-way or two-way door. You can walk back through two-way doors, but not one-way doors. A PR that is cheap to roll back is lower risk. Changes that involve destructive actions or hard-to-reverse decisions are one-way doors.
-
-The blast radius is the potential impact or scope of the changes introduced by this PR. Consider all possibilities. Examples are layout shift, breakages for consumers, mobile responsiveness, etc.
+- **Door:** one-way (destructive or hard to reverse) or two-way (cheap to roll back).
+- **Blast Radius:** potential scope and ramifications of merge (e.g. layout shift, consumer breakages, mobile responsiveness).
 
 ```md
 **Door:** <one-way or two-way>
@@ -80,30 +76,9 @@ The blast radius is the potential impact or scope of the changes introduced by t
 <optional: potential ramifications of merge>
 ```
 
-## Verify before creating
+## 4. Create or update
 
-### UI screenshot gate (when the diff is visual)
-
-Follow **`pr-screenshots`** before opening or updating the PR.
-
-### Discover checks
-
-Find what this repo runs before a PR is mergeable. Stop once you have a concrete command list:
-
-1. `AGENTS.md`, or `CONTRIBUTING.md` for verify/check/test instructions
-2. CI config (eg. `.github/workflows/*`) for the PR or push job steps
-
-### Run checks
-
-1. Make sure the branch is up to date. Prefer rebasing. Fix any conflicts.
-1. Run every discovered check locally.
-1. If any fail, fix, commit if needed, and re-run until all pass.
-1. Do not push or create/update the PR until every check passes.
-
-## Create or update the PR
-
-1. Verify GitHub CLI authentication with `gh auth status`.
-2. If a PR already exists for the branch, update it with `gh pr edit` rather than creating another. Preserve bot-managed or auto-generated sections unchanged unless the user asks you to edit them. Do not use those sections as the source of truth for the human-written description.
-3. Attach screenshots and place them in the description per **`pr-screenshots`** when the PR includes UI evidence.
-4. Stop any dev server you started for capture
-5. Return the PR URL.
+1. Check `gh auth status`.
+2. Push the branch, then run `gh pr create` (or `gh pr edit` if a PR exists, preserving bot-managed sections).
+3. Attach and verify screenshots per [SCREENSHOTS.md](SCREENSHOTS.md) and stop any dev server you started.
+4. Return the PR URL.
