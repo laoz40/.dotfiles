@@ -63,15 +63,15 @@ Include any rollout/migration caveats (evidence belongs in What) and a Merge Dan
 
 #### Merge Danger
 
-- **Door:** one-way (destructive or hard to reverse) or two-way (cheap to roll back).
-- **Blast Radius:** potential scope and ramifications of merge (e.g. layout shift, consumer breakages, mobile responsiveness).
+- **Door:** `one-way` (destructive or hard to reverse) or `two-way` (cheap to roll back).
+- **Blast Radius:** `low`, `medium`, or `high` — potential scope and ramifications of merge (e.g. layout shift, consumer breakages, mobile responsiveness).
 
 ```md
 **Door:** <one-way or two-way>
 
 <optional: description>
 
-**Blast Radius:** <one-word description>
+**Blast Radius:** <low | medium | high>
 
 <optional: potential ramifications of merge>
 ```
