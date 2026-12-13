@@ -25,8 +25,9 @@ argument-hint: "Optional notes about what the PR description should emphasize"
 
 ## 3. Write the PR
 
-- Write brief, plain prose in active voice: state concrete behavior using everyday verbs (add, fix, stop, drop, use) without buzzwords (enhance, leverage, streamline, ensure), filler, em dashes, or decorative emojis.
-- Use short complete sentences, sentence-case headings, and skip bold labels that restate the bullet.
+- Write natural, conversational English as if explaining the PR to a teammate: short complete sentences, active voice, everyday verbs (add, fix, stop, drop, use). Skip buzzwords (enhance, leverage, streamline, ensure), filler, em dashes, decorative emojis, and telegraphic fragments.
+- Use sentence-case headings and avoid bold labels that restate the line.
+- In `# What` and `# Why`, write short coherent paragraphs rather than imperative bullet dumps (replace bare `-` placeholders from PR templates with prose). Summarize categories with a couple of examples instead of enumerating every file, flag, or edge case in one sentence.
 
 ### Title
 
@@ -34,15 +35,15 @@ Conventional commit prefix (`feat:`, `fix:`, `refactor:`, etc.) followed by a pl
 
 ### What
 
-- Plain-language overview of what changed so a reviewer gets the big picture at a glance. Describe behavior and outcomes in user/domain terms, leaving function names, types, CSS classes, and file paths for the diff.
-- Place all evidence directly here, immediately below the change it proves:
+- Plain-language summary of what changed so a reviewer gets the big picture at a glance. Describe behavior and outcomes in user/domain terms, leaving function names, types, CSS classes, flags, and file paths for the diff.
+- Place evidence directly below the change it proves, formatted cleanly:
   - **UI changes**: Before/After screenshot table (or After-only for brand-new screens).
-  - **Bug fixes**: Proof the fix works and prevents regression (repro check, test output).
-  - **Performance/refactors**: Benchmark or before/after numbers.
+  - **Bug fixes / logic**: One-line test or repro result (or a small Markdown table if comparing cases), never a raw list of file paths or `->` dumps.
+  - **Performance/refactors**: Compact benchmark table or before/after numbers.
 
 ### Why
 
-- Plain-language explanation of the concrete problem and why this change is needed.
+- Plain-language explanation of the problem and motivation, written as natural prose.
 
 ### Changes
 
