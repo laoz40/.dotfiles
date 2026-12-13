@@ -18,6 +18,10 @@
       "rev": "1d674b416df08e5c54e442503b7703a0df462acf",
       "src": "https://github.com/zbirenbaum/copilot.lua"
     },
+    "diffview.nvim": {
+      "rev": "4516612fe98ff56ae0415a259ff6361a89419b0a",
+      "src": "https://github.com/sindrets/diffview.nvim"
+    },
     "friendly-snippets": {
       "rev": "6cd7280adead7f586db6fccbd15d2cac7e2188b9",
       "src": "https://github.com/rafamadriz/friendly-snippets"
@@ -99,6 +103,10 @@
       "rev": "119e8961014c9bfaf1487bf3c2a393d254f337e2",
       "src": "https://github.com/kevinhwang91/promise-async"
     },
+    "remark.nvim": {
+      "rev": "dec3ff3913f28c8821da651858241403ec0a34b9",
+      "src": "https://github.com/smnatale/remark.nvim"
+    },
     "render-markdown.nvim": {
       "rev": "5adf0895310c1904e5abfaad40a2baad7fe44a07",
       "src": "https://github.com/MeanderingProgrammer/render-markdown.nvim"
@@ -131,10 +139,6 @@
     "wtf.nvim": {
       "rev": "010c779f84a151477f74398c8ead71e42d70b816",
       "src": "https://github.com/piersolenski/wtf.nvim"
-    },
-    "zdiff.nvim": {
-      "rev": "2fed32c25c99be11b743f5c984f482e974d8ecf8",
-      "src": "https://github.com/martindur/zdiff.nvim"
     }
   }
 }

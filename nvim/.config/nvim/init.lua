@@ -188,6 +188,6 @@ vim.keymap.set({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, {})
 vim.keymap.set("n", "<F2>", vim.lsp.buf.rename, { desc = "LSP rename" })
 
 -- css convert
-vim.keymap.set("n", "<leader>co", function()
+vim.keymap.set("n", "<leader>cc", function()
 	vim.lsp.document_color.color_presentation()
 end, { desc = "Colour value convert" })
