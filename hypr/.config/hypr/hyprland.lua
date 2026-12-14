@@ -108,6 +108,7 @@ local autostart = {
 	-- keyring
 	"dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP HYPRLAND_INSTANCE_SIGNATURE MONITOR",
 	"gnome-keyring-daemon --start --components=secrets",
+	"systemctl --user start orca-serve.service",
 
 }
 
