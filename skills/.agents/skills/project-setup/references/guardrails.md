@@ -39,6 +39,30 @@ Retain these explicit rules even when a preset duplicates them:
 
 For React's automatic JSX runtime, set `react/react-in-jsx-scope` to `off`.
 
+### Landmines
+
+Install `@interfere/landmines` and extend its `configs/recommended.json`, or compose the equivalent exported configuration supported by the installed version. Preserve its `jsPlugins` registration alongside anti-slop. The current JSON configuration is:
+
+```json
+{
+  "extends": ["./node_modules/@interfere/landmines/configs/recommended.json"]
+}
+```
+
+The recommended preset enables correctness and suspicious rules as errors. Keep its checks for test doubles, fixed sleeps, unsignaled polling, flake masking, and strict MSW handling active. Fix findings rather than adding allowances to pass setup. Verify runtime compatibility. Upstream currently requires Oxlint 1.81+ and Node 22.18+.
+
+Do not add the `all` or `restriction` presets by default. Their repository policies need separate consideration. In particular, restrictions on scripts conflict with this skill's required suppression checker and script contract.
+
+### Systomic design rules
+
+For UI projects, install `systomic` and extend `./node_modules/systomic/configs/recommended.json`, preserving its JavaScript plugin registration. Read its installation and configuration documentation and inspect the installed package before adapting this to Vite Plus. Do not copy the upstream repository's source plugin paths into a consuming project.
+
+Derive `settings.systomic` aliases, component packages, and stylesheets from the project's imports and styling setup. Verify component annotations resolve across actual imports. Keep shadcn rules active when applicable.
+
+Recommended rules include warnings. The required `--deny-warnings` flag makes those findings fail CI too. Do not include `configs/suggestions.json` by default.
+
+For first-party CSS or SCSS, add Stylelint with `systomic/configs/stylelint.mjs`. Include those files in local linting and CI, with zero warnings allowed. Use compatible syntax support for the project's stylesheets.
+
 ### Shadcn design rules
 
 For shadcn projects, register `@shadcn/lint` alongside anti-slop's JavaScript plugins, and set each rule to `error`:
@@ -132,7 +156,7 @@ Expose equivalent local commands through the project's package manager:
 | --- | --- |
 | `format` | Apply the configured Oxfmt formatting |
 | `format:check` | Check formatting without modifying files |
-| `lint` | Run the suppression check and Oxlint with `--deny-warnings --report-unused-disable-directives-severity error` |
+| `lint` | Run the suppression check and Oxlint with `--deny-warnings --report-unused-disable-directives-severity error`, plus Stylelint with `--max-warnings 0` when applicable |
 | `lint:fix` | Apply safe Oxlint fixes with the same configuration |
 | `typecheck` | Check every applicable package without emitting application artifacts |
 | `dead-code` | Run Fallow dead-code checks and fail on findings |
@@ -150,6 +174,6 @@ Do not introduce pre-commit hooks as part of this skill. CI is the required enfo
 
 - Run the full build and check suite using the project's supported runtime and package manager.
 - Confirm effective config includes the custom rules, strict compiler flags, and relevant presets.
-- Use temporary first-party probe files to verify anti-slop and, when applicable, shadcn plugin diagnostics. A config dump alone may omit JavaScript plugin rules. Remove probes even if a check fails.
+- Use temporary first-party probe files to verify anti-slop and Landmines diagnostics, plus systomic, its Stylelint companion, and shadcn when applicable. Check that a Landmines test violation and a systomic component violation through a real import fail linting. A config dump alone may omit JavaScript plugin rules. Remove probes even if a check fails.
 - Confirm CI invokes every required check and uses the same config as local commands.
 - For a new web app, start the dev server and verify that the intended route responds. A listening port alone does not prove the app works.

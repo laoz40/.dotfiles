@@ -11,6 +11,8 @@ Apply these conventions to a new or existing TypeScript project. Keep the result
 ## Required guardrails
 
 - Use Oxlint with Ultracite's Oxlint core preset and Dillon Mulroy's anti-slop preset. Anti-slop is required, including its JavaScript plugin registration. Use framework presets only for frameworks the project uses.
+- Include `@interfere/landmines` with its recommended Oxlint configuration and JavaScript plugin registration.
+- In UI projects, include `systomic` with its recommended Oxlint configuration. Configure it for the actual component imports and stylesheets. Include its Stylelint companion when the project has first-party CSS or SCSS files.
 - Use Oxfmt with Ultracite's formatter preset and the exact overrides in [guardrails.md](references/guardrails.md). Preserve the explicit custom lint rules even when a preset currently duplicates them.
 - Enable type-aware linting, reject warnings, and reject unused disable directives. Enforce the strict TypeScript flags in the reference in every relevant package.
 - Copy the bundled [suppression checker](scripts/check-suppressions.ts) into the project and run it before linting. Adapt its exclusions to actual generated and vendored paths. Fix the code or use a justified, narrowly scoped configuration override.
@@ -45,5 +47,6 @@ When a requested feature needs an integration, read [optional-integrations.md](r
 - [Ultracite presets](https://www.ultracite.ai/docs/presets) and [Dillon Mulroy's anti-slop](https://github.com/dmmulroy/anti-slop).
 - [Oxlint documentation](https://oxc.rs/docs/guide/usage/linter) and [Vite Plus](https://viteplus.dev/).
 - [T3 Env](https://env.t3.gg/) and [Fallow](https://github.com/fallow-rs/fallow).
+- [Landmines](https://github.com/interfere-inc/landmines) and [systomic installation](https://systomic.dev/installation.md) and [configuration](https://systomic.dev/configuration.md).
 
 Consult installed package exports and upstream documentation for version-specific APIs. Keep the required policies when adapting syntax.
