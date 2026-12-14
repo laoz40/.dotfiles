@@ -105,7 +105,7 @@ hl.bind("CTRL + SUPER + 2", hl.dsp.exec_cmd("hypr-profile-toggle.sh minimal"))
 hl.bind("CTRL + SUPER + 3", hl.dsp.exec_cmd("hypr-profile-toggle.sh sharp"))
 
 -- App shortcuts.
-hl.bind("SUPER + N", function()
+hl.bind("SUPER + 2", function()
  	local obsidian = hl.get_window("class:obsidian")
  	if obsidian then
  		hl.dispatch(hl.dsp.focus({ window = obsidian }))

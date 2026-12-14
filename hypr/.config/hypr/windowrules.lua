@@ -110,6 +110,13 @@ hl.window_rule({
 })
 
 hl.window_rule({
+	name = "orca",
+	match = { class = "^orca$" },
+	workspace = "5",
+	scrolling_width = 1.0,
+})
+
+hl.window_rule({
 	name = "floating-satty",
 	match = { class = "^([Ss]atty|com\\.gabm\\.[Ss]atty)$" },
 	float = true,
