@@ -11,7 +11,7 @@
   "m3ElevationOpacity": 50,
   "popoutElevationEnabled": false,
   "barElevationEnabled": false,
-  "blurEnabled": true,
+  "blurEnabled": false,
   "blurLayerOutlineOpacity": 0.4,
   "blurBorderOpacity": 1,
   "controlCenterWidgets": [
@@ -276,7 +276,7 @@
           "id": "memUsage",
           "enabled": true,
           "minimumWidth": false,
-          "showSwap": true,
+          "showSwap": false,
           "showInGb": true
         },
         {
@@ -748,7 +748,7 @@
       "allowWithoutTrigger": false
     }
   },
-  "barInsetPaddingShared": 5,
+  "barInsetPaddingShared": 12,
   "configVersion": 42,
   "lockScreenWidgetInstances": [
     {
