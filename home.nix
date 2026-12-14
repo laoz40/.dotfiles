@@ -206,6 +206,8 @@
       source = ./shell-scripts/.local/bin;
       recursive = true;
     };
+    ".local/share/applications/stably-orca.desktop".source =
+      ./shell-scripts/.local/share/applications/stably-orca.desktop;
 
     # Node tools
     ".bunfig.toml".source = ./node/.bunfig.toml;

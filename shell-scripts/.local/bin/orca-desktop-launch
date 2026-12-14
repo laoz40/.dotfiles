@@ -1,0 +1,35 @@
+#!/usr/bin/python3
+"""Pause Orca's boot service while its desktop app runs."""
+import fcntl
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+
+def main():
+    if not (os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY")):
+        sys.exit("Open Orca from a desktop session. For phone access, use orca-serve.service.")
+
+    command = ["/usr/bin/stably-orca", *sys.argv[1:]]
+    runtime = Path(os.environ["XDG_RUNTIME_DIR"])
+    with (runtime / "orca-desktop-launch.lock").open("a") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            # Orca forwards another launch to the open window.
+            return subprocess.call(command)
+
+        subprocess.run(
+            ["systemctl", "--user", "stop", "orca-serve.service"], check=True
+        )
+        try:
+            return subprocess.call(command)
+        finally:
+            subprocess.run(
+                ["systemctl", "--user", "start", "orca-serve.service"], check=True
+            )
+
+
+if __name__ == "__main__":
+    sys.exit(main())

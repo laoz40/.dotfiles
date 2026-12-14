@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Orca
+GenericName=Agentic Coding IDE
+Comment=Open Orca and restore its background server when the app exits
+Exec=/home/leoz/.local/bin/orca-desktop-launch %U
+Terminal=false
+Type=Application
+Icon=stably-orca
+Categories=Development;IDE;TextEditor;
+StartupWMClass=orca
