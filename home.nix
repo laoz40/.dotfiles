@@ -222,7 +222,6 @@
     # login tokens and session history with no way to recover (this happened
     # 2026-08-22). If HM complains about a conflict, only ever remove the
     # individual symlinks below.
-    ".pi/agent/AGENTS.md".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.dotfiles/pi/.pi/agent/AGENTS.md";
     ".pi/agent/settings.json".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.dotfiles/pi/.pi/agent/settings.json";
     ".pi/agent/models.json".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.dotfiles/pi/.pi/agent/models.json";
     ".pi/agent/keybindings.json".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.dotfiles/pi/.pi/agent/keybindings.json";
