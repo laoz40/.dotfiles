@@ -9,6 +9,8 @@ require("nvim-treesitter").setup({
 
 local ensure_installed = {
 	"bash",
+	"c",
+	"cpp",
 	"css",
 	"html",
 	"javascript",

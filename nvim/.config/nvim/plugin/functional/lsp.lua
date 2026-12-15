@@ -56,6 +56,7 @@ local servers = {
   },
 
   tailwindcss = {},
+  clangd = {},
   eslint = {},
   oxlint = {
     cmd = function(dispatchers, config)
