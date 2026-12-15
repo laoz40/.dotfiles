@@ -37,6 +37,7 @@ Owns the full lifecycle of a single PR.
 ## PR Sizing & Stacking
 
 - **Goal:** Small, reviewable PRs.
+- **Commits:** Structure multi-part PRs as logical, incremental commits (one coherent sub-feature, layer, or related set of changes per commit) so each part can be reviewed in isolation. Keep small single-purpose PRs as one commit and avoid noisy WIP/fixup commits.
 - **Backend:** Soft cap of ~500 LOC added, counting only human-reviewed code logic (exclude generated files, lockfiles, snapshots). Split larger backend changes into logical chunks.
 - **Frontend:** No LOC cap; keep changes logically scoped.
 - **Stacking:** Use `gh stack` whenever PRs depend on each other.
