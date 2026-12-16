@@ -19,6 +19,6 @@ packages = [
   "tesseract",
   "tesseract-data-eng",
   "wl-clipboard",
-  "wl-kbptr",
+  "wl-kbptr", # AUR (built locally against OpenCV 5 while AUR PKGBUILD targets OpenCV 4)
   "xdg-desktop-portal-hyprland",
 ]
