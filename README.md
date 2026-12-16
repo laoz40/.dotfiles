@@ -39,74 +39,21 @@ Link the dotfiles into `$HOME` with GNU Stow:
 
 Switch the Hyprland visual profile with `Ctrl+Super+1` (main), `Ctrl+Super+2` (minimal), or `Ctrl+Super+3` (sharp).
 
-## Stuff I use:
+## Packages
 
-Essential stuff:
+All packages are declared in [`metapac/groups/`](./metapac/groups/) (notes for specific packages live as comments inside those files):
 
-- **Neovim**: `neovim`
-- **Herdr**: `herdr`
-- **tmux**: `tmux`
-- **Ghostty**: `ghostty`
-- **Lazygit**: `lazygit`
-- **Pi**: `pi-coding-agent`
-  - **RTK**: `rtk`
-- **Yazi**: `yazi`
-  - **trash-cli**: `trash-cli` for Yazi trash restore plugin
-- **Zoxide**: `zoxide`
-- **fzf**: `fzf`
-- **Zsh**: `zsh`
-  - **Autosuggestions**: `zsh-autosuggestions`
-  - **Syntax highlighting**: `zsh-syntax-highlighting`
-- **Pass**: `pass`
-- **Zen Browser**: `zen-browser-bin` (AUR)
-  - [Betterfox](https://github.com/yokoffing/BetterFox)
+- [`base.toml`](./metapac/groups/base.toml) — Core desktop apps & Flatpaks (Ghostty, Zen Browser, Yazi, Obsidian, Vesktop, Spotify, etc.)
+- [`dev.toml`](./metapac/groups/dev.toml) — Editors, git tools, runtimes & CLIs (Neovim, Lazygit, Bun, pnpm, Pi, etc.)
+- [`hyprland.toml`](./metapac/groups/hyprland.toml) — Hyprland, Rofi, screenshot/OCR, clipboard, and desktop utilities
+- [`system.toml`](./metapac/groups/system.toml) — Audio, Bluetooth, fonts, themes, Zsh plugins, and system tools
+- [`gaming.toml`](./metapac/groups/gaming.toml) — Gaming & Minecraft/Waywall tools
+- [`pc.toml`](./metapac/groups/pc.toml) — Desktop-only packages (DMS, NVIDIA/CUDA, etc.)
+- [`laptop.toml`](./metapac/groups/laptop.toml) — Laptop-only packages (Waybar, Dunst, power tools)
 
-Linux stuff and other stuff:
-
-- **hyprlock**: `hyprlock`
-- **hypridle**: `hypridle`
-- **hyprsunset**: `hyprsunset`
-- **hyprshot**: `hyprshot`
-    -**satty**: `satty`
-- **hyprpicker**: `hyprpicker`
-- **Voxtype**: `voxtype-bin` (AUR)
-- **rofi**: `rofi`
-    - **rofi-emoji**: `rofi-emoji noto-fonts-emoji`
-    - **rofi-calc**: `rofi-calc`
-    - **networkmanager-dmenu**: `rofi-network-manager`
-- **waybar**: `waybar`
-- **dunst**: `dunst`
-- **fastfetch**: `fastfetch`
-- **onefetch**: `onefetch`
-
-System stuff:
-
-- **ly**: `ly`
-- **Network Manager**: `networkmanager`
-- **pavucontrol**: `pavucontrol`
-- **blueman** (if bluetooth): `blueman`
-- **mpris**: `playerctl`
-- **btop**: `btop`
-- **cliphist**: `cliphist`
-- **QView**: `qview`
-- **mpv**: `mpv`
-- ** GNOME Keyring**: `gnome-keyring`
-- **TLP** (for laptop): `tlp`
-- **brightnessctl** (for laptop): install with `sudo pacman -S brightnessctl` so Ly can use `/usr/bin/brightnessctl`.
-- **Timeshift**: `timeshift`
-  - **Timeshift-autosnap**: `timeshift-autosnap`
-  - **Grub-btrfs**: `grub-btrfs`
-  - **Inotify-tools**: `inotify-tools`
-
-Appearance stuff:
-
-- **JetBrains Mono**: `ttf-jetbrains-mono` `ttf-jetbrains-mono-nerd`
-- **cmatrix**: `cmatrix`
-- **batcat**: `bat`
-- **Bibata cursor**: `bibata-cursor-theme-bin`
-- **Arc-theme**: `arc-gtk-theme`
-  - **qt**: `qt5ct` `qt6ct`
-  - **kvantum**: `kvantum` `kvantum-qt5`
+Manual / optional extras:
+- [Betterfox](https://github.com/yokoffing/BetterFox) for Zen Browser
+- [TPM](https://github.com/tmux-plugins/tpm) for tmux plugins
 
 ## Enable stuff:
 
@@ -153,16 +100,23 @@ sudo systemctl restart grub-btrfsd
 | --- | --- |
 | `herdr-sessionizer.sh` | Pick a folder with fzf and focus or create a Herdr workspace for it. |
 | `hypr-profile-toggle.sh` | Switch Hyprland and desktop appearance profiles; accepts `main`, `minimal`, or `sharp`. |
+| `laptop-keep-awake` | Inhibit sleep/idle on the laptop. |
+| `launch-zen-with-mouse-buttons.py` | Launch Zen Browser with custom mouse button bindings. |
+| `mdxv` | Open/preview markdown files. |
 | `ocr-screenshot.sh` | Select a screen region, OCR it with Tesseract, and copy the text to the clipboard. From [Screen-Text-Reader](https://github.com/TheBrightSoul/Screen-Text-Reader). |
 | `privacy_dots.sh` | Report microphone, camera, location, and screen-share status for privacy indicators. From [privacy-dots](https://github.com/alvaniss/privacy-dots). |
 | `ram-alert.sh` | Monitor RAM usage and send alerts or Waybar JSON when usage is high. |
 | `rofi_cliphist.sh` | Browse, copy, delete, or clear cliphist clipboard entries with Rofi. |
 | `rofi_define.sh` | Look up a word definition from a Rofi prompt and show it in a notification. |
 | `rofi_power_menu.sh` | Show a Rofi power menu for shutdown, reboot, sleep, and lock. |
+| `rofi-process-killer.sh` | Pick and kill a running process with Rofi. |
 | `rofi_wallpaper.sh` | Pick or randomize a wallpaper and set it with hyprpaper. |
-| `rofi_waybar_timer.sh` | Start, pause, cancel, or snooze a timer shown in Waybar. |
+| `rofi_waybar_timer` | Start, pause, cancel, or snooze a timer shown in Waybar. |
 | `start-dev-server.sh` | Detect a JS project package manager and start its dev server, with Herdr/tmux splits for Convex. |
+| `system-cleanup.sh` | Run routine Arch/cache cleanup. |
 | `t3code-wt-switcher.sh` | Pick and cd into a t3 worktree for the current git project. |
 | `tmux_sessionizer.sh` | Pick a folder with fzf and switch to or create a tmux session for it. From [tmux-sessionizer](https://github.com/ThePrimeagen/.dotfiles/blob/master/bin/.local/scripts/tmux-sessionizer). |
 | `toggle_mic.sh` | Toggle the default microphone mute state and output Waybar status JSON. |
 | `waybar_workspace_windows.sh` | Show open windows for the active Hyprland workspace in Waybar. |
+| `wifi-menu` | Open `networkmanager_dmenu` via Rofi for Wi-Fi selection. |
+| `wtc.sh` | Create/manage git worktrees. |

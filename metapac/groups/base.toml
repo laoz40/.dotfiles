@@ -16,11 +16,11 @@ packages = [
   "qview",
   "satty",
   "strata-bin",
-  "trash-cli",
+  "trash-cli", # for Yazi trash restore plugin
   "vesktop-bin",
   "voxtype-bin",
   "yazi",
-  "zen-browser-bin",
+  "zen-browser-bin", # paired with Betterfox
 ]
 
 

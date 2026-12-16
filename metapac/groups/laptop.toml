@@ -1,2 +1,3 @@
 [arch]
+# Add laptop-specific packages here during migration (e.g. "tlp", "brightnessctl" so Ly can use /usr/bin/brightnessctl)
 packages = ["dunst", "powertop", "waybar"]
