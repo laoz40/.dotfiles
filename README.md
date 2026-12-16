@@ -100,9 +100,8 @@ sudo systemctl restart grub-btrfsd
 | --- | --- |
 | `herdr-sessionizer.sh` | Pick a folder with fzf and focus or create a Herdr workspace for it. |
 | `hypr-profile-toggle.sh` | Switch Hyprland and desktop appearance profiles; accepts `main`, `minimal`, or `sharp`. |
-| `laptop-keep-awake` | Inhibit sleep/idle on the laptop. |
-| `launch-zen-with-mouse-buttons.py` | Launch Zen Browser with custom mouse button bindings. |
-| `mdxv` | Open/preview markdown files. |
+| `laptop-keep-awake` | Inhibit sleep/idle on the laptop via `laptop-keep-awake.service`. |
+| `launch-zen-with-mouse-buttons.py` | Open Zen Browser when left, right, and middle mouse buttons are held together. |
 | `ocr-screenshot.sh` | Select a screen region, OCR it with Tesseract, and copy the text to the clipboard. From [Screen-Text-Reader](https://github.com/TheBrightSoul/Screen-Text-Reader). |
 | `privacy_dots.sh` | Report microphone, camera, location, and screen-share status for privacy indicators. From [privacy-dots](https://github.com/alvaniss/privacy-dots). |
 | `ram-alert.sh` | Monitor RAM usage and send alerts or Waybar JSON when usage is high. |
