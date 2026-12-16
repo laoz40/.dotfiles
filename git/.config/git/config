@@ -1,0 +1,29 @@
+[core]
+	pager = "delta --side-by-side"
+
+[delta]
+	dark = true
+	line-numbers = true
+	minus-style = "syntax #2d1215"
+	navigate = true
+	plus-style = "syntax #0d2818"
+	syntax-theme = "ansi"
+
+[diff]
+	colorMoved = "default"
+
+[init]
+	defaultBranch = "main"
+
+[interactive]
+	diffFilter = "delta --color-only"
+
+[merge]
+	conflictStyle = "diff3"
+
+[pull]
+	rebase = true
+
+[user]
+	email = "128760280+laoz40@users.noreply.github.com"
+	name = "Leo Zhou"

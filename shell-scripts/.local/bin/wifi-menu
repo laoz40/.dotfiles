@@ -1,0 +1,5 @@
+#!/bin/sh
+if command -v networkmanager_dmenu >/dev/null 2>&1; then
+    exec networkmanager_dmenu "$@"
+fi
+exec rofi-network-manager "$@"

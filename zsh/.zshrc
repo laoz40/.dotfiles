@@ -6,13 +6,6 @@ export EDITOR=nvim
 export TERM=xterm-256color
 export COLORTERM=truecolor
 
-# Restore Nix and Home Manager paths when a graphical session omits them.
-if ! command -v nix >/dev/null 2>&1; then
-  unset __ETC_PROFILE_NIX_SOURCED
-  source /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
-fi
-
-export PATH="$HOME/.local/bin:$PATH"
 export PATH="$PATH:/home/leoz/.spicetify"
 
 # This must be set before interactive shell check so tmux/scripts can see it.
@@ -147,19 +140,21 @@ y() {
   rm -f -- "$tmp"
 }
 
+# Shell integrations
+eval "$(zoxide init zsh)"
+source /usr/share/fzf/key-bindings.zsh
+source /usr/share/fzf/completion.zsh
+source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+
 # ==============================================================================
 # Startup
 # ==============================================================================
 
 # Autostart Herdr and attach to the default session.
-if command -v herdr >/dev/null 2>&1 \
-  && [ -z "$HERDR_ENV" ] \
-  && [ -z "$TMUX" ] \
-  && [ "$TERM_PROGRAM" = "ghostty" ]; then
+if [ -z "$HERDR_ENV" ] && [ -z "$TMUX" ] && [ "$TERM_PROGRAM" = "ghostty" ]; then
   herdr
 fi
 
 # Show system information when the shell starts.
-if command -v fastfetch >/dev/null 2>&1; then
-  fastfetch
-fi
+fastfetch

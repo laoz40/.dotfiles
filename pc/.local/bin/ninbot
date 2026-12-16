@@ -1,0 +1,5 @@
+#!/bin/sh
+exec /usr/lib/jvm/java-21-openjdk/bin/java \
+  -Dswing.defaultlaf=javax.swing.plaf.metal.MetalLookAndFeel \
+  -Dawt.useSystemAAFontSettings=on \
+  -jar "$@"

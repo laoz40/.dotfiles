@@ -1,0 +1,35 @@
+[arch]
+packages = [
+  "ardia-bin",
+  "chatgpt-bin",
+  "chromium",
+  "ghostty",
+  "gimp",
+  "gpu-screen-recorder-ui",
+  "iloader-bin",
+  "krita",
+  "libreoffice-still",
+  "localsend-bin",
+  "mpv",
+  "obs-studio",
+  "obsidian",
+  "qview",
+  "satty",
+  "strata-bin",
+  "trash-cli",
+  "vesktop-bin",
+  "voxtype-bin",
+  "yazi",
+  "zen-browser-bin",
+]
+
+
+[flatpak]
+repos = [
+  { name = "system:flathub", options = { url = "https://dl.flathub.org/repo/" } },
+]
+packages = [
+  { name = "system:com.github.IsmaelMartinez.teams_for_linux", options = { remote = "flathub" } },
+  { name = "system:com.github.tchx84.Flatseal", options = { remote = "flathub" } },
+  { name = "system:com.spotify.Client", options = { remote = "flathub" } },
+]

@@ -1,0 +1,25 @@
+[arch]
+packages = [
+  "bun",
+  "docker",
+  "docker-compose",
+  "git",
+  "git-delta",
+  "github-cli",
+  "herdr-bin",
+  "lazygit",
+  "neovim",
+  "nodejs",
+  "npm",
+  "opencode",
+  "pnpm",
+  "stably-orca-bin",
+  "tinymist",
+  "typst",
+  "uv",
+  "vale",
+  "zed",
+]
+
+[npm]
+packages = ["@earendil-works/pi-coding-agent"]

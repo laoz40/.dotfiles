@@ -1,0 +1,9 @@
+[arch]
+packages = [
+  "gamemode",
+  "gamescope",
+  "jdk21-openjdk",
+  "prismlauncher",
+  "steam",
+  "waywall-working-git",
+]

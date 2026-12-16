@@ -1,0 +1,5 @@
+#!/bin/sh
+# Avoid the NVIDIA renderer crash in the packaged Strata.
+export GSK_RENDERER=cairo VK_DRIVER_FILES=/dev/null
+export __GLX_VENDOR_LIBRARY_NAME=mesa LIBGL_ALWAYS_SOFTWARE=1
+exec /usr/bin/strata "$@"

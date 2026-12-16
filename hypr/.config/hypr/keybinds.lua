@@ -77,7 +77,7 @@ hl.bind("SUPER + C", hl.dsp.exec_cmd("hyprpicker -a"))
 
 -- Waybar module launchers.
 hl.bind("SUPER + SHIFT + A", hl.dsp.exec_cmd("pavucontrol"))
-hl.bind("SUPER + SHIFT + N", hl.dsp.exec_cmd("rofi-network-manager"))
+hl.bind("SUPER + SHIFT + N", hl.dsp.exec_cmd("wifi-menu"))
 
 -- Voxtype - toggle recording.
 hl.bind(
@@ -94,7 +94,6 @@ hl.bind("SUPER + M", hl.dsp.exec_cmd("rofi -show calc -modi calc -no-show-match 
 hl.bind("SUPER + D", hl.dsp.exec_cmd("rofi_define.sh"))
 hl.bind("SUPER + delete", hl.dsp.exec_cmd("rofi-process-killer.sh"))
 hl.bind("SUPER + SHIFT + W", hl.dsp.exec_cmd("rofi_wallpaper.sh get_random"))
-hl.bind("CTRL + SUPER + ALT + P", hl.dsp.exec_cmd("passmenu-rofi.sh --type"))
 
 -- Toggle waybar.
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd([[pkill -SIGUSR1 -x 'waybar|\.waybar-wrapped']]))

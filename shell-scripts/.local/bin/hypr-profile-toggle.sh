@@ -8,7 +8,7 @@ DOTFILES_DIR="${DOTFILES_DIR:-$HOME/.dotfiles}"
 mkdir -p "$STATE_DIR" "$THEME_DIR"
 
 # Make sure `dms` and our scripts are reachable when invoked from a keybind.
-export PATH="$HOME/.nix-profile/bin:$HOME/.local/bin:$PATH"
+export PATH="$HOME/.local/bin:/usr/local/bin:/usr/bin:$PATH"
 
 case "${1:-}" in
   main|minimal|sharp) next="$1" ;;

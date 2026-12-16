@@ -1,0 +1,7 @@
+[arch]
+packages = [
+  "dux-shell",
+  "libva-nvidia-driver",
+  "nvidia-open-dkms",
+  "nvidia-settings",
+]

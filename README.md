@@ -16,13 +16,6 @@ Everything uses my custom blue and gold colorscheme, based off my keycaps.
 
 ## Setup
 
-Install [Nix](https://nixos.org/download/), then enable flakes:
-
-```bash
-mkdir -p ~/.config/nix
-printf 'experimental-features = nix-command flakes\n' >> ~/.config/nix/nix.conf
-```
-
 Clone the dotfiles:
 
 ```bash
@@ -30,24 +23,18 @@ git clone https://github.com/laoz40/.dotfiles.git ~/.dotfiles
 cd ~/.dotfiles
 ```
 
-Apply the standalone Home Manager flake for the first time:
+Install packages declaratively with [metapac](https://github.com/ripytide/metapac) using the groups in [`metapac/groups/`](./metapac/groups/):
 
 ```bash
-nix run home-manager/master -- switch --flake .#leoz
+metapac sync
 ```
 
-After Home Manager is installed, apply later changes with:
+Link the dotfiles into `$HOME` with GNU Stow:
 
 ```bash
-home-manager switch --flake ~/.dotfiles#leoz
-```
-
-Home Manager installs the programs declared in [`home.nix`](./home.nix), configures Zsh, Git, GTK/Qt, and links the managed configuration files from this repository into `$HOME`. Some application configs use out-of-store symlinks so edits take effect directly, while others are copied into the Nix store and require another `home-manager switch`.
-
-Package versions come from the flake inputs in `flake.nix`, pinned in `flake.lock`. To update:
-
-```bash
-nix flake update --flake ~/.dotfiles
+./stow.sh pc
+# or
+./stow.sh laptop
 ```
 
 Switch the Hyprland visual profile with `Ctrl+Super+1` (main), `Ctrl+Super+2` (minimal), or `Ctrl+Super+3` (sharp).
