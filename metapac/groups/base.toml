@@ -1,8 +1,9 @@
 [arch]
 packages = [
-  "ardia-bin", # local .pkg.tar.zst (not on AUR; from https://ardia.dev)
+  "unofficial-ardia-bin",
   "chatgpt-bin",
   "chromium",
+  "filmcraft-bin",
   "ghostty",
   "gimp",
   "gpu-screen-recorder-ui",

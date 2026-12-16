@@ -26,7 +26,6 @@ PC=(
   dms
   pc
   waywall
-  wl-kbptr
 )
 
 LAPTOP=(
