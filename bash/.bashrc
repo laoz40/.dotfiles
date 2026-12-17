@@ -79,6 +79,9 @@ function y() {
 	rm -f -- "$tmp"
 }
 
+# Compile and run a C file
+crun() { gcc -Wall -Wextra "$1" -o /tmp/c_out && /tmp/c_out; }
+
 # Nvim alias
 alias vim="nvim"
 alias v="nvim"

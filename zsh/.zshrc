@@ -140,6 +140,9 @@ y() {
   rm -f -- "$tmp"
 }
 
+# Compile and run a C file
+crun() { gcc -Wall -Wextra "$1" -o /tmp/c_out && /tmp/c_out; }
+
 # Shell integrations
 eval "$(zoxide init zsh)"
 source /usr/share/fzf/key-bindings.zsh
