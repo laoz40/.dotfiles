@@ -25,7 +25,7 @@ Owns the full lifecycle of a single PR.
 1. Plan the scoped implementation.
 2. Delegate bounded sub-tasks such as codebase reads, searches, lint/test runs, and straightforward scoped edits to leaf workers selected through the global model-selection skill. Leaf workers never delegate.
 3. Run every project verification check (tests, typecheck, lint, build) and confirm the change works.
-4. Evaluate `Door` and `Blast Radius` per the `create-pr` skill. If `Blast Radius > low` **or** `Door == one-way`, run the **Automated Code Review Gate** below before reporting ready.
+4. Evaluate `Door`, `Blast Radius`, and `Merge Risk` per the `create-pr` skill. If `Merge Risk` is `medium` or `high`, run the **Automated Code Review Gate** below before reporting ready.
 5. Open or update the PR using the `create-pr` skill (and `gh stack` when stacked).
 6. Handle rebasing and merge conflicts autonomously.
 7. **Merge gate:** Never merge autonomously. Report the PR as ready and wait for explicit owner approval relayed via Engineering Lead.
@@ -47,15 +47,11 @@ Owns the full lifecycle of a single PR.
 
 ## Automated Code Review Gate
 
-Triggered when `Blast Radius` is `medium` or `high`, **or** `Door` is `one-way`.
+Triggered when `Merge Risk` is `medium` or `high` (note: `Door == one-way` is always at least `medium`).
 
-1. Dispatch an automated code review worker using the harness, model, and effort specified in the global model-selection skill for the change's risk level.
-2. **Triage critically (anti-agreeableness rule):** Codex is exhaustive and flags everything, including near-impossible edge cases and out-of-scope nitpicks. Judge every finding on merit:
-   - **Fix** real bugs, regressions, correctness issues, and in-scope risks.
-   - **Reject** rare/unrealistic edge cases and out-of-scope suggestions with a 1-line rationale; do not appease the reviewer or expand scope.
-3. After fixes, re-run all verification checks.
-4. Repeat up to **3 review/fix rounds** maximum. If unresolved after round 3, stop and escalate to Feature Orchestrator / Engineering Lead with the open findings.
-5. Report the PR ready only once the review passes.
+1. Run the `council` skill using the review tier from `model-selection` matching `Merge Risk` (`medium` = standard review, `high` = high-impact review).
+2. Follow `council`'s review loop (triage findings on merit, re-run verification checks after fixes, max 3 rounds). If unresolved after round 3, stop and escalate to Feature Orchestrator / Engineering Lead with the open findings.
+3. Report the PR ready only once the review passes.
 
 ---
 

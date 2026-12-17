@@ -10,20 +10,12 @@ relevant checks. Give council the updated implementation; do not defer known
 fixes until reviews return. If the user wants to discard the implementation
 and explore new ideas, skip fixes to code being replaced.
 
-Bring in delegates to help with the user's request, usually for review
-or feedback. Use one strong model from each of the different providers, at
-medium reasoning effort. If the user's instructions name council members, use
-those. Otherwise pick the latest flagship model from each provider, for
-example Claude Opus, GPT Sol, and Gemini Pro.
-
-When using Claude models via Antigravity, usage is severely limited; hold reviews with them until the final round.
-Keep in mind GPT Sol models are extremely thorough and will fixate on all possible edge cases, even extremely rare ones,
-resulting in scope creep and unwanted complexity.
-
-In T3 Code, use `orchestrator_capabilities` to resolve the models, then
-`delegate_task` to start one delegate per model in parallel. Elsewhere, use
-the harness's subagent tools. If you cannot reach the providers, or a named
-member is unavailable, report it instead of substituting.
+Bring in delegates in parallel to help with the user's request, usually for
+review or feedback. Use one review model from each provider—follow the
+`model-selection` skill for which models, effort, and dispatch mechanism
+(Orca workers, T3 Code, or fallback) to use. If the user's instructions name
+specific council members, use those. If you cannot reach the providers, or a
+named member is unavailable, report it instead of substituting.
 
 Give each delegate the request and relevant context. For review or feedback,
 keep their work read-only. Collect their responses and summarize the useful
