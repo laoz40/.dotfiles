@@ -1,3 +1,14 @@
 [arch]
-# Add laptop-specific packages here during migration (e.g. "tlp", "brightnessctl" so Ly can use /usr/bin/brightnessctl)
-packages = ["dunst", "powertop", "waybar"]
+packages = [
+  "bluez",
+  "bluez-utils",
+  "brightnessctl",
+  "dunst",
+  "intel-media-driver",
+  "mesa",
+  "pass",
+  "powertop",
+  "tlp",
+  "vulkan-intel",
+  "waybar",
+]
