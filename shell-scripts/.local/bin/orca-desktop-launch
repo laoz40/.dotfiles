@@ -11,7 +11,16 @@ def main():
     if not (os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY")):
         sys.exit("Open Orca from a desktop session. For phone access, use orca-serve.service.")
 
+    os.environ.pop("ELECTRON_RUN_AS_NODE", None)
     command = ["/usr/bin/stably-orca", *sys.argv[1:]]
+    service = "orca-serve.service"
+    systemctl = ["systemctl", "--user"]
+    load_state = subprocess.check_output(
+        [*systemctl, "show", "--property=LoadState", "--value", service], text=True
+    ).strip()
+    if load_state == "not-found":
+        os.execv(command[0], command)
+
     runtime = Path(os.environ["XDG_RUNTIME_DIR"])
     with (runtime / "orca-desktop-launch.lock").open("a") as lock:
         try:
@@ -21,13 +30,13 @@ def main():
             return subprocess.call(command)
 
         subprocess.run(
-            ["systemctl", "--user", "stop", "orca-serve.service"], check=True
+            [*systemctl, "stop", service], check=True
         )
         try:
             return subprocess.call(command)
         finally:
             subprocess.run(
-                ["systemctl", "--user", "start", "orca-serve.service"], check=True
+                [*systemctl, "start", service], check=True
             )
 
 
