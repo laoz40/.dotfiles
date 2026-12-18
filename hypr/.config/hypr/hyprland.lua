@@ -147,8 +147,7 @@ end)
 
 hl.env("HYPRSHOT_DIR", os.getenv("HOME") .. "/Pictures/Screenshots")
 local home = os.getenv("HOME")
-local nix_path = main_monitor == "eDP-1" and (home .. "/.nix-profile/bin:") or ""
-hl.env("PATH", home .. "/.local/bin:" .. home .. "/.local/share/npm/bin:" .. nix_path .. "/usr/local/bin:/usr/bin:/bin")
+hl.env("PATH", home .. "/.local/bin:" .. home .. "/.local/share/npm/bin:/usr/local/bin:/usr/bin:/bin")
 hl.env("HYPRCURSOR_THEME", "Bibata-Modern-Classic")
 hl.env("HYPRCURSOR_SIZE", "20")
 hl.env("XCURSOR_THEME", "Bibata-Modern-Classic")
