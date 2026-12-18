@@ -1,5 +1,6 @@
 [arch]
 packages = [
+  "antigravity-cli",
   "bun",
   "docker",
   "docker-compose",
@@ -12,6 +13,7 @@ packages = [
   "nodejs",
   "npm",
   "opencode",
+  "openai-codex-bin",
   "pnpm",
   "stably-orca-bin",
   "tinymist",
