@@ -89,11 +89,8 @@ alias v="nvim"
 # Lazygit alias
 alias lg="lazygit"
 
-# Reviewr alias
-alias r="herdr plugin action invoke toggle --plugin persiyanov.reviewr"
-
 # Zed alias
-alias zed="zeditor --wait ."
+alias zed="zeditor ."
 
 # opencode alias
 alias oc="opencode --agent build"

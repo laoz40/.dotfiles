@@ -1,16 +1,22 @@
 [
   {
-    "context": "Editor && vim_mode == normal && !VimWaiting",
+    "context": "ProjectPanel && not_editing",
     "bindings": {
-      "ctrl-j": "terminal_panel::Toggle",
-      "space a": "agent::Toggle",
+      "enter": ["action::Sequence", ["project_panel::Open", "workspace::ToggleLeftDock"]],
       "space e": "workspace::ToggleLeftDock",
     },
   },
   {
-    "context": "ProjectPanel && vim_mode == normal && !VimWaiting",
+    "context": "Editor || ProjectPanel",
     "bindings": {
-      "space a": "agent::Toggle",
+      "ctrl-b": "workspace::ToggleLeftDock",
+      "ctrl-g": "git_panel::Toggle",
+    },
+  },
+  {
+    "context": "Editor && vim_mode == normal && !VimWaiting",
+    "bindings": {
+      "ctrl-j": "terminal_panel::Toggle",
       "space e": "workspace::ToggleLeftDock",
     },
   },
@@ -18,6 +24,8 @@
     "context": "Workspace",
     "bindings": {
       "ctrl-6": "pane::AlternateFile",
+      "ctrl-b": "workspace::ToggleLeftDock",
+      "ctrl-g": "git_panel::Toggle",
     },
   },
 ]

@@ -7,19 +7,97 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "git": {
+    "hunk_style": "unstaged_hollow",
+    "commit_view": {
+      "expand_description": false
+    },
+    "blame": {
+      "show_avatar": false
+    },
+    "inline_blame": {
+      "show_commit_summary": true,
+      "location": "status_bar",
+      "date_style": "relative",
+      "enabled": true
+    },
+    "date_format": "locale"
+  },
+  "bottom_dock_layout": "contained",
+  "terminal": {
+    "button": true
+  },
+  "middle_click_paste": false,
+  "show_whitespaces": "trailing",
+  "gutter": {
+    "git_gutter_width": {
+      "custom": 2.0
+    }
+  },
+  "sticky_scroll": {
+    "enabled": false
+  },
+  "which_key": {
+    "delay_ms": 500,
+    "enabled": true
+  },
+  "show_wrap_guides": false,
+  "rounded_selection": false,
+  "current_line_highlight": "all",
+  "cursor_animation": {
+    "enabled": false
+  },
+  "markdown_preview": {
+    "font_family": "Noto Sans"
+  },
+  "ui_font_family": "Noto Sans",
+  "restore_on_startup": "launchpad",
+  "session": {
+    "trust_all_worktrees": true
+  },
+  "reveal_if_open": true,
+  "cli_default_open_behavior": "new_window",
+  "on_new_window": "launchpad",
+  "diff_view_style": "split",
+  "outline_panel": {
+    "button": false
+  },
   "git_panel": {
+    "show_count_badge": false,
+    "commit_editor": "collapsed",
+    "diff_stats": true,
+    "folder_indicator": "icon",
+    "file_icons": true,
+    "collapse_untracked_diff": false,
+    "group_by": "status",
+    "sort_by": "path",
+    "status_style": "label_color",
     "tree_view": true
   },
   "edit_predictions": {
     "provider": "zed",
   },
   "title_bar": {
+    "open_menus_on_hover": false,
+    "show_menus": false,
+    "show_user_picture": false,
+    "show_branch_name": true,
+    "show_worktree_name": true,
+    "show_project_items": true,
+    "show_onboarding_banner": false,
+    "show_sign_in": false,
+    "show_branch_status_icon": true,
+    "show": "always",
     "show_user_menu": false,
   },
   "tab_bar": {
+    "show_pinned_tabs_in_separate_row": false,
+    "show_tab_bar_buttons": false,
+    "show_nav_history_buttons": false,
     "show": false,
   },
   "preview_tabs": {
+    "enable_preview_from_file_finder": true,
     "enabled": true,
   },
   "toolbar": {
@@ -42,40 +120,66 @@
   },
   "context_servers": {},
   "agent": {
+    "threads_sidebar": {
+      "auto_open": false,
+      "position": "right"
+    },
+    "button": false,
     "dock": "right",
     "favorite_models": [],
     "model_parameters": [],
   },
   "scrollbar": {
-    "git_diff": false,
+    "show": "auto",
+    "git_diff": true,
   },
   "project_panel": {
+    "auto_fold_dirs": false,
+    "auto_reveal_entries": true,
+    "title_tooltip_delay": "default",
+    "entry_spacing": "comfortable",
+    "folder_indicator": "icon",
+    "hide_hidden": false,
+    "hide_root": true,
+    "git_status_indicator": true,
+    "diagnostic_badges": true,
+    "scrollbar": {
+      "horizontal_scroll": true
+    },
+    "bold_folder_labels": false,
+    "starts_open": false,
+    "button": true,
     "dock": "left",
   },
   "tabs": {
-    "show_diagnostics": "off",
+    "show_diagnostics": "all",
     "file_icons": false,
     "git_status": true,
   },
   "status_bar": {
-    "show_active_file": false,
+    "pending_keystrokes_indicator": true,
+    "line_endings_button": false,
+    "active_language_button": false,
+    "cursor_position_button": false,
+    "show_active_file": true,
   },
   "vim_mode": true,
   "proxy": "",
   "tab_size": 2,
   "vim": {
+    "use_smartcase_find": true,
     "toggle_relative_line_numbers": true,
   },
   "relative_line_numbers": "enabled",
   "cursor_blink": false,
   "cursor_shape": "block",
   "agent_buffer_font_size": 12.0,
-  "icon_theme": "Catppuccin Mocha",
+  "icon_theme": "Zed (Default)",
   "buffer_font_family": "JetBrainsMono Nerd Font",
   "on_last_window_closed": "quit_app",
   "when_closing_with_no_tabs": "close_window",
   "ui_font_size": 16,
-  "buffer_font_size": 15,
+  "buffer_font_size": 15.0,
   "theme": {
     "mode": "dark",
     "light": "One Light",

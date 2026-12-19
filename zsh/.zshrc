@@ -105,11 +105,10 @@ alias grep="grep --color=auto"
 # Editors
 alias vim="nvim"
 alias v="nvim"
-alias zed="zeditor --wait ."
+alias zed="zeditor ."
 
 # CLIs
 alias lg="lazygit"
-alias r="herdr plugin action invoke toggle --plugin persiyanov.reviewr"
 alias oc="opencode --agent build"
 
 # Python
