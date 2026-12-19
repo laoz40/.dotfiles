@@ -105,7 +105,11 @@ alias grep="grep --color=auto"
 # Editors
 alias vim="nvim"
 alias v="nvim"
-alias zed="zeditor ."
+zed() {
+  local root
+  root=$(git rev-parse --show-toplevel 2>/dev/null) || root=.
+  zeditor "$root" "$@"
+}
 
 # CLIs
 alias lg="lazygit"

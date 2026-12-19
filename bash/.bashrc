@@ -89,8 +89,12 @@ alias v="nvim"
 # Lazygit alias
 alias lg="lazygit"
 
-# Zed alias
-alias zed="zeditor ."
+# Open the Git project, or the current directory outside a repository.
+zed() {
+  local root
+  root=$(git rev-parse --show-toplevel 2>/dev/null) || root=.
+  zeditor "$root" "$@"
+}
 
 # opencode alias
 alias oc="opencode --agent build"
