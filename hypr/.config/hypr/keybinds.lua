@@ -79,12 +79,8 @@ hl.bind("SUPER + C", hl.dsp.exec_cmd("hyprpicker -a"))
 hl.bind("SUPER + SHIFT + A", hl.dsp.exec_cmd("pavucontrol"))
 hl.bind("SUPER + SHIFT + N", hl.dsp.exec_cmd("wifi-menu"))
 
--- Voxtype - toggle recording.
-hl.bind(
-	"SUPER + SHIFT + D",
-	hl.dsp.exec_cmd("voxtype record toggle"),
-	{ description = "Speech-to-text" }
-)
+-- dictation
+hl.bind("CTRL + ALT + D", hl.dsp.exec_cmd("hex dictation toggle"), { description = "Hex dictation" })
 
 -- Launchers.
 hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("rofi -show drun"))
