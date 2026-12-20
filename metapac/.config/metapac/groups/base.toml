@@ -1,6 +1,6 @@
 [arch]
 packages = [
-  "unofficial-ardia-bin",
+  "ardia-bin",
   "chatgpt-bin",
   "chromium",
   "filmcraft-bin",
