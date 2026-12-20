@@ -11,6 +11,7 @@ SHARED=(
   herdr
   hypr
   lazygit
+  metapac
   node
   nvim
   pi

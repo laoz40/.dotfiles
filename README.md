@@ -23,7 +23,7 @@ git clone https://github.com/laoz40/.dotfiles.git ~/.dotfiles
 cd ~/.dotfiles
 ```
 
-Install packages declaratively with [metapac](https://github.com/ripytide/metapac) using the groups in [`metapac/groups/`](./metapac/groups/):
+Install packages declaratively with [metapac](https://github.com/ripytide/metapac) using the groups in [`metapac/.config/metapac/groups/`](./metapac/.config/metapac/groups/):
 
 ```bash
 metapac sync
@@ -41,15 +41,15 @@ Switch the Hyprland visual profile with `Ctrl+Super+1` (main), `Ctrl+Super+2` (m
 
 ## Packages
 
-All packages are declared in [`metapac/groups/`](./metapac/groups/) (notes for specific packages live as comments inside those files):
+All packages are declared in [`metapac/.config/metapac/groups/`](./metapac/.config/metapac/groups/) (notes for specific packages live as comments inside those files):
 
-- [`base.toml`](./metapac/groups/base.toml) — Core desktop apps & Flatpaks (Ghostty, Zen Browser, Yazi, Obsidian, Vesktop, Spotify, etc.)
-- [`dev.toml`](./metapac/groups/dev.toml) — Editors, git tools, runtimes & CLIs (Neovim, Lazygit, Bun, pnpm, Pi, etc.)
-- [`hyprland.toml`](./metapac/groups/hyprland.toml) — Hyprland, Rofi, screenshot/OCR, clipboard, and desktop utilities
-- [`system.toml`](./metapac/groups/system.toml) — Audio, Bluetooth, fonts, themes, Zsh plugins, and system tools
-- [`gaming.toml`](./metapac/groups/gaming.toml) — Gaming & Minecraft/Waywall tools
-- [`pc.toml`](./metapac/groups/pc.toml) — Desktop-only packages (DMS, NVIDIA/CUDA, etc.)
-- [`laptop.toml`](./metapac/groups/laptop.toml) — Laptop-only packages (Waybar, Dunst, power tools)
+- [`base.toml`](./metapac/.config/metapac/groups/base.toml) — Core desktop apps & Flatpaks (Ghostty, Zen Browser, Yazi, Obsidian, Vesktop, Spotify, etc.)
+- [`dev.toml`](./metapac/.config/metapac/groups/dev.toml) — Editors, git tools, runtimes & CLIs (Neovim, Lazygit, Bun, pnpm, Pi, etc.)
+- [`hyprland.toml`](./metapac/.config/metapac/groups/hyprland.toml) — Hyprland, Rofi, screenshot/OCR, clipboard, and desktop utilities
+- [`system.toml`](./metapac/.config/metapac/groups/system.toml) — Audio, Bluetooth, fonts, themes, Zsh plugins, and system tools
+- [`gaming.toml`](./metapac/.config/metapac/groups/gaming.toml) — Gaming & Minecraft/Waywall tools
+- [`pc.toml`](./metapac/.config/metapac/groups/pc.toml) — Desktop-only packages (DMS, NVIDIA/CUDA, etc.)
+- [`laptop.toml`](./metapac/.config/metapac/groups/laptop.toml) — Laptop-only packages (Waybar, Dunst, power tools)
 
 Manual / optional extras:
 - [Betterfox](https://github.com/yokoffing/BetterFox) for Zen Browser

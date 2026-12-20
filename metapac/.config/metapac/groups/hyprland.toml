@@ -19,5 +19,6 @@ packages = [
   "tesseract",
   "tesseract-data-eng",
   "wl-clipboard",
+  "wtype",
   "xdg-desktop-portal-hyprland",
 ]

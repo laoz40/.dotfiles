@@ -14,7 +14,7 @@ GPU: Intel Iris Xe Graphics (Integrated)
 
 ## Packages & Dotfiles (metapac + GNU Stow)
 
-Packages are managed declaratively with **metapac** (`metapac/groups/*.toml` and `metapac/config.toml`).
+Packages are managed declaratively with **metapac** (`metapac/.config/metapac/groups/*.toml` and `metapac/.config/metapac/config.toml`).
 Dotfiles are symlinked into `$HOME` with **GNU Stow** via `./stow.sh`:
 
 ```bash

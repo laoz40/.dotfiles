@@ -19,7 +19,6 @@ packages = [
   "strata-bin",
   "trash-cli", # for Yazi trash restore plugin
   "vesktop-bin",
-  "voxtype-bin",
   "yazi",
   "zen-browser-bin", # paired with Betterfox
 ]
