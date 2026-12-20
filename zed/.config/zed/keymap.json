@@ -10,7 +10,7 @@
     "context": "Editor || ProjectPanel",
     "bindings": {
       "ctrl-b": "workspace::ToggleLeftDock",
-      "ctrl-g": "git_panel::Toggle",
+      "ctrl-g": "git_panel::ShowBranchChanges",
     },
   },
   {
@@ -25,6 +25,12 @@
     "bindings": {
       "ctrl-6": "pane::AlternateFile",
       "ctrl-b": "workspace::ToggleLeftDock",
+      "ctrl-g": "git_panel::ShowBranchChanges",
+    },
+  },
+  {
+    "context": "GitPanel",
+    "bindings": {
       "ctrl-g": "git_panel::Toggle",
     },
   },

@@ -8,6 +8,7 @@
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
   "git": {
+    "diff_base": "default_branch",
     "hunk_style": "unstaged_hollow",
     "commit_view": {
       "expand_description": false
