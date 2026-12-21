@@ -6,7 +6,7 @@
   "firstDayOfWeek": 1,
   "calendarBackend": "khal",
   "clockFormat": "12h",
-  "motionEffect": 1,
+  "motionEffect": 3,
   "m3ElevationIntensity": 20,
   "m3ElevationOpacity": 50,
   "popoutElevationEnabled": false,
@@ -178,8 +178,8 @@
   "monoFontFamily": "JetBrainsMono Nerd Font Mono",
   "textRenderType": 1,
   "textRenderQuality": 3,
-  "acLockTimeout": 600,
-  "acSuspendTimeout": 1800,
+  "acLockTimeout": 0,
+  "acSuspendTimeout": 0,
   "acPostLockMonitorTimeout": 0,
   "acMonitorTimeout": 0,
   "batteryNotifyLow": true,
@@ -204,7 +204,7 @@
     "logout"
   ],
   "powerMenuDefaultAction": "poweroff",
-  "customPowerActionLock": "/usr/bin/hyprlock",
+  "customPowerActionLock": "",
   "updaterIncludeFlatpak": false,
   "updaterAllowAUR": false,
   "displayNameMode": "model",
@@ -263,22 +263,44 @@
           "enabled": true
         },
         {
-          "id": "cpuUsage",
+          "id": "sysmon",
           "enabled": true,
-          "minimumWidth": false
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "cpu",
+              "vals": [
+                "usage"
+              ]
+            }
+          ]
         },
         {
-          "id": "gpuTemp",
+          "id": "sysmon",
           "enabled": true,
-          "selectedGpuIndex": 0,
-          "pciId": "10de:2488"
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "gpu:0000:01:00.0",
+              "vals": [
+                "temp"
+              ]
+            }
+          ]
         },
         {
-          "id": "memUsage",
+          "id": "sysmon",
           "enabled": true,
-          "minimumWidth": false,
-          "showSwap": false,
-          "showInGb": true
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "memory",
+              "vals": [
+                "used"
+              ],
+              "percent": false
+            }
+          ]
         },
         {
           "id": "notificationButton",
@@ -389,22 +411,43 @@
           "enabled": true
         },
         {
-          "id": "cpuUsage",
+          "id": "sysmon",
           "enabled": true,
-          "minimumWidth": false
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "cpu",
+              "vals": [
+                "usage"
+              ]
+            }
+          ]
         },
         {
-          "id": "gpuTemp",
+          "id": "sysmon",
           "enabled": true,
-          "selectedGpuIndex": 0,
-          "pciId": ""
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "gpu:0000:01:00.0",
+              "vals": [
+                "temp"
+              ]
+            }
+          ]
         },
         {
-          "id": "memUsage",
+          "id": "sysmon",
           "enabled": true,
-          "minimumWidth": false,
-          "showSwap": false,
-          "showInGb": false
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "memory",
+              "vals": [
+                "used"
+              ]
+            }
+          ]
         },
         {
           "id": "notificationButton",
@@ -511,16 +554,30 @@
           "enabled": true
         },
         {
-          "id": "cpuUsage",
+          "id": "sysmon",
           "enabled": true,
-          "minimumWidth": false
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "cpu",
+              "vals": [
+                "usage"
+              ]
+            }
+          ]
         },
         {
-          "id": "memUsage",
+          "id": "sysmon",
           "enabled": true,
-          "minimumWidth": false,
-          "showSwap": false,
-          "showInGb": false
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "memory",
+              "vals": [
+                "used"
+              ]
+            }
+          ]
         },
         {
           "id": "notificationButton",
@@ -618,7 +675,10 @@
           "mediaStyle": "controls",
           "mediaSize": 1,
           "mediaShowLyrics": false,
-          "mediaShowCoverArt": false
+          "mediaShowCoverArt": false,
+          "mediaArtworkShape": "circle",
+          "mediaVisualizerMode": "never",
+          "audioScrollMode": "volume"
         }
       ],
       "centerWidgets": [
@@ -638,37 +698,69 @@
           "enabled": true
         },
         {
-          "id": "cpuUsage",
+          "id": "sysmon",
           "enabled": true,
-          "minimumWidth": false
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "cpu",
+              "vals": [
+                "usage"
+              ]
+            }
+          ],
+          "colorMode": "primary",
+          "style": "icon",
+          "label": "icon"
         },
         {
-          "id": "gpuTemp",
+          "id": "sysmon",
           "enabled": true,
-          "selectedGpuIndex": 0,
-          "pciId": "10de:2488",
           "overflowMode": "section",
-          "minimumWidth": true
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "gpu:0000:01:00.0",
+              "vals": [
+                "temp"
+              ]
+            }
+          ],
+          "style": "icon",
+          "colorMode": "primary",
+          "label": "icon"
         },
         {
-          "id": "memUsage",
+          "id": "sysmon",
           "enabled": true,
-          "minimumWidth": false,
-          "showSwap": false,
-          "showInGb": false
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "memory",
+              "vals": [
+                "used"
+              ]
+            }
+          ],
+          "colorMode": "primary"
         },
         {
           "id": "notificationButton",
-          "enabled": true
-        },
-        {
-          "id": "dankPomodoroTimer",
-          "enabled": true
+          "enabled": true,
+          "hideWhenEmpty": true
         },
         {
           "id": "controlCenterButton",
           "enabled": true,
-          "showMicPercent": true
+          "showMicPercent": false,
+          "scrollEnabled": true,
+          "showAudioPercent": false,
+          "showAudioIcon": true,
+          "showMicIcon": false,
+          "showBrightnessIcon": false,
+          "showBrightnessPercent": false,
+          "showBatteryIcon": false,
+          "showIdleInhibitorIcon": false
         }
       ],
       "spacing": 0,
@@ -724,7 +816,8 @@
       "widgetStyle": "flat",
       "island": false,
       "dot": false,
-      "surfaceColor": "sc"
+      "surfaceColor": "sc",
+      "rightClickAction": "none"
     }
   ],
   "builtInPluginSettings": {
@@ -750,7 +843,7 @@
     }
   },
   "barInsetPaddingShared": 12,
-  "configVersion": 42,
+  "configVersion": 52,
   "lockScreenWidgetInstances": [
     {
       "id": "lock_clock",
@@ -769,7 +862,7 @@
         "showDigitalSeconds": false,
         "showAnalogNumbers": false,
         "showAnalogSeconds": true,
-        "autoPosition": true,
+        "autoPosition": false,
         "colorMode": "default",
         "customColor": "#ffffff"
       }
@@ -797,15 +890,16 @@
           "all"
         ],
         "syncPositionAcrossScreens": true,
-        "style": "expressive",
+        "style": "dots",
         "profileVisibility": "never",
-        "passwordVisibility": "always"
-      }
+        "passwordVisibility": "typing"
+      },
+      "name": "Password"
     },
     {
       "id": "lock_notifications",
       "widgetType": "lockNotifications",
-      "enabled": true,
+      "enabled": false,
       "config": {
         "displayPreferences": [
           "all"
@@ -859,7 +953,7 @@
         "showDigitalSeconds": false,
         "showAnalogNumbers": false,
         "showAnalogSeconds": true,
-        "autoPosition": true,
+        "autoPosition": false,
         "colorMode": "default",
         "customColor": "#ffffff"
       }
@@ -887,10 +981,11 @@
           "all"
         ],
         "syncPositionAcrossScreens": true,
-        "style": "expressive",
+        "style": "dots",
         "profileVisibility": "never",
-        "passwordVisibility": "always"
-      }
+        "passwordVisibility": "typing"
+      },
+      "name": "Password"
     },
     {
       "id": "lock_status",
@@ -930,7 +1025,7 @@
       }
     }
   ],
-  "radiusStrength": 38,
+  "radiusStrength": 0,
   "blurBorderEnabled": true,
   "dockConfigs": [
     {
@@ -950,6 +1045,7 @@
       "spacing": 4,
       "itemSpacing": 4,
       "margin": 0,
+      "notch": false,
       "bottomGap": 0,
       "transparency": 1,
       "followInterfaceStyle": true,
@@ -957,10 +1053,12 @@
       "smartAutoHide": false,
       "useOverlayLayer": false,
       "editOnRightClick": false,
+      "showEditWidgetsInContextMenu": true,
       "showOnFullscreen": false,
       "openOnOverview": false,
       "groupByApp": false,
       "separatePinnedAndRunningApps": false,
+      "showRunningApps": true,
       "restoreSpecialWorkspaceOnClick": false,
       "isolateDisplays": false,
       "indicatorStyle": "circle",
@@ -1081,7 +1179,6 @@
       "panelRows": 7
     }
   },
-  "notificationAnimationDuration": 126,
   "dmsWindowsFloatingSeeded": [
     "hyprland"
   ],
@@ -1115,18 +1212,52 @@
       "row": 3
     },
     {
-      "id": "network",
+      "id": "sysmon",
       "w": 2,
       "h": 1,
       "col": 4,
-      "row": 3
+      "row": 3,
+      "instanceId": "network-4",
+      "config": {
+        "layout": "tiles",
+        "style": "icon",
+        "graphInterval": 300,
+        "metrics": [
+          {
+            "device": "net",
+            "vals": [
+              "down",
+              "up"
+            ],
+            "graph": true,
+            "on": true
+          }
+        ]
+      }
     },
     {
-      "id": "disk",
+      "id": "sysmon",
       "w": 2,
       "h": 1,
       "col": 2,
-      "row": 3
+      "row": 3,
+      "instanceId": "disk-5",
+      "config": {
+        "layout": "tiles",
+        "style": "icon",
+        "graphInterval": 300,
+        "metrics": [
+          {
+            "device": "disk",
+            "vals": [
+              "space"
+            ],
+            "mount": "/",
+            "graph": true,
+            "on": true
+          }
+        ]
+      }
     }
   ],
   "popupTransparency": 1,
@@ -1170,10 +1301,22 @@
     {
       "id": "settings",
       "enabled": false
+    },
+    {
+      "id": "profiles",
+      "enabled": false
     }
   ],
   "keepAwakeBlocksSleep": false,
   "appPickerViewMode": "grid",
   "m3ElevationEnabled": true,
-  "m3ElevationLightDirection": "top"
+  "m3ElevationLightDirection": "top",
+  "motionDuration": 0,
+  "controlCenterColumns": 8,
+  "iconThemeDark": "breeze",
+  "configProfilePickerView": "carousel",
+  "interfaceStyle": "expressive",
+  "settingsWindowLayout": "hidden",
+  "screenCornersEnabled": false,
+  "springBounce": 1
 }
