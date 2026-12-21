@@ -1018,5 +1018,10 @@
   "notificationPopupShadowEnabled": true,
   "enableRippleEffects": true,
   "reduceMotion": false,
-  "widgetActiveColor": "primary"
+  "widgetActiveColor": "primary",
+  "batteryChargeLimit": 80,
+  "batteryCriticalThreshold": 20,
+  "batteryAutoPowerSaver": true,
+  "lowerDisplayRefreshRateOnBattery": true,
+  "batteryProfileName": "0"
 }
