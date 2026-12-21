@@ -1,5 +1,6 @@
 [arch]
 packages = [
+  "bibata-cursor-theme-bin",
   "dux-shell",
   "grim",
   "hyprland",
