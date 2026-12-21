@@ -209,23 +209,6 @@
         {
           "id": "sysmon",
           "enabled": true,
-          "overflowMode": "section",
-          "popout": "processes",
-          "metrics": [
-            {
-              "device": "gpu:0000:01:00.0",
-              "vals": [
-                "temp"
-              ]
-            }
-          ],
-          "style": "icon",
-          "colorMode": "primary",
-          "label": "icon"
-        },
-        {
-          "id": "sysmon",
-          "enabled": true,
           "popout": "processes",
           "metrics": [
             {
