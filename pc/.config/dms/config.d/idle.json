@@ -1,0 +1,9 @@
+{
+  "acLockTimeout": 0,
+  "acMonitorTimeout": 900,
+  "acSuspendTimeout": 0,
+  "batteryLockTimeout": 0,
+  "batteryMonitorTimeout": 900,
+  "batterySuspendTimeout": 0,
+  "loginctlLockIntegration": false
+}
