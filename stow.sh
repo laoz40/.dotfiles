@@ -10,6 +10,7 @@ SHARED=(
   ghostty
   git
   herdr
+  hex
   hypr
   lazygit
   metapac
