@@ -103,9 +103,8 @@ local autostart = {
 	"launch-zen-with-mouse-buttons.py",
 
 	-- keyring
-	"dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY XDG_SESSION_TYPE XDG_CURRENT_DESKTOP HYPRLAND_INSTANCE_SIGNATURE MONITOR && if [ -f \"$HOME/.config/systemd/user/t3code.service\" ]; then systemctl --user start t3code.service; fi",
+	"dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY XDG_SESSION_TYPE XDG_CURRENT_DESKTOP HYPRLAND_INSTANCE_SIGNATURE MONITOR",
 	"gnome-keyring-daemon --start --components=secrets",
-	"systemctl --user start orca-serve.service",
 	"systemctl --user start hex.service",
 
 }

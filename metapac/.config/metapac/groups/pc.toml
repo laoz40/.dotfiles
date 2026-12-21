@@ -3,4 +3,5 @@ packages = [
   "libva-nvidia-driver",
   "nvidia-open-dkms",
   "nvidia-settings",
+  "xorg-server-xvfb",
 ]

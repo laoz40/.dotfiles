@@ -1,0 +1,24 @@
+[Unit]
+Description=T3 Code server
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+WorkingDirectory=%h
+Environment=T3CODE_HOME=/home/leoz/.t3
+Environment=T3_BOOT_SERVICE_UNIT=t3code.service
+Environment=T3CODE_HOST=100.66.137.3
+Environment=T3CODE_PORT=3773
+Environment=TAILSCALE_WAIT_HOST=100.66.137.3
+ExecStart=%h/.local/bin/wait-for-tailscale-exec "/home/leoz/.local/bin/t3" serve --host "100.66.137.3" --port "3773" --base-dir "/home/leoz/.t3"
+# The bundled CLI is a shell wrapper; its server child must receive SIGTERM too.
+KillMode=control-group
+OOMPolicy=continue
+Restart=always
+RestartSec=5
+StandardOutput=append:/home/leoz/.t3/userdata/logs/boot-service.log
+StandardError=append:/home/leoz/.t3/userdata/logs/boot-service.log
+
+[Install]
+WantedBy=default.target
