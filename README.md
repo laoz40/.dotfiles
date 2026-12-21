@@ -37,7 +37,9 @@ Link the dotfiles into `$HOME` with GNU Stow:
 ./stow.sh laptop
 ```
 
-Switch the Hyprland visual profile with `Ctrl+Super+1` (main), `Ctrl+Super+2` (minimal), or `Ctrl+Super+3` (sharp).
+On the desktop, switch the DMS and Hyprland visual profile with `Ctrl+Super+1` (Rounded), `Ctrl+Super+2` (Minimal), or `Ctrl+Super+3` (Sharp).
+
+DMS starts with the Hyprland 0.57+ user session on both machines. When migrating the laptop, run `metapac sync` and `./stow.sh laptop`, then log out and back in so the old session processes exit and the DMS service starts. The laptop starts with Minimal styling and exposes Keep Awake in the DMS GUI. The previous Waybar, Dunst, Hyprlock, Hypridle, Hyprpaper, and Hyprsunset configs and their unused scripts are under [`.other/`](./.other).
 
 ## Packages
 
@@ -45,11 +47,11 @@ All packages are declared in [`metapac/.config/metapac/groups/`](./metapac/.conf
 
 - [`base.toml`](./metapac/.config/metapac/groups/base.toml) — Core desktop apps & Flatpaks (Ghostty, Zen Browser, Yazi, Obsidian, Vesktop, Spotify, etc.)
 - [`dev.toml`](./metapac/.config/metapac/groups/dev.toml) — Editors, git tools, runtimes & CLIs (Neovim, Lazygit, Bun, pnpm, Pi, etc.)
-- [`hyprland.toml`](./metapac/.config/metapac/groups/hyprland.toml) — Hyprland, Rofi, screenshot/OCR, clipboard, and desktop utilities
+- [`hyprland.toml`](./metapac/.config/metapac/groups/hyprland.toml) — Hyprland, DMS, Rofi, and screenshot/OCR utilities
 - [`system.toml`](./metapac/.config/metapac/groups/system.toml) — Audio, Bluetooth, fonts, themes, Zsh plugins, and system tools
 - [`gaming.toml`](./metapac/.config/metapac/groups/gaming.toml) — Gaming & Minecraft/Waywall tools
-- [`pc.toml`](./metapac/.config/metapac/groups/pc.toml) — Desktop-only packages (DMS, NVIDIA/CUDA, etc.)
-- [`laptop.toml`](./metapac/.config/metapac/groups/laptop.toml) — Laptop-only packages (Waybar, Dunst, power tools)
+- [`pc.toml`](./metapac/.config/metapac/groups/pc.toml) — Desktop-only packages (NVIDIA drivers and tools)
+- [`laptop.toml`](./metapac/.config/metapac/groups/laptop.toml) — Laptop-only packages (Intel drivers and power tools)
 
 Manual / optional extras:
 - [Betterfox](https://github.com/yokoffing/BetterFox) for Zen Browser
@@ -100,22 +102,16 @@ sudo systemctl restart grub-btrfsd
 | --- | --- |
 | `herdr-sessionizer.sh` | Pick a folder with fzf and focus or create a Herdr workspace for it. |
 | `hypr-profile-toggle.sh` | Switch Hyprland and desktop appearance profiles; accepts `main`, `minimal`, or `sharp`. |
-| `laptop-keep-awake` | Inhibit sleep/idle on the laptop via `laptop-keep-awake.service`. |
 | `launch-zen-with-mouse-buttons.py` | Open Zen Browser when left, right, and middle mouse buttons are held together. |
 | `ocr-screenshot.sh` | Select a screen region, OCR it with Tesseract, and copy the text to the clipboard. From [Screen-Text-Reader](https://github.com/TheBrightSoul/Screen-Text-Reader). |
 | `privacy_dots.sh` | Report microphone, camera, location, and screen-share status for privacy indicators. From [privacy-dots](https://github.com/alvaniss/privacy-dots). |
 | `ram-alert.sh` | Monitor RAM usage and send alerts or Waybar JSON when usage is high. |
-| `rofi_cliphist.sh` | Browse, copy, delete, or clear cliphist clipboard entries with Rofi. |
 | `rofi_define.sh` | Look up a word definition from a Rofi prompt and show it in a notification. |
-| `rofi_power_menu.sh` | Show a Rofi power menu for shutdown, reboot, sleep, and lock. |
 | `rofi-process-killer.sh` | Pick and kill a running process with Rofi. |
-| `rofi_wallpaper.sh` | Pick or randomize a wallpaper and set it with hyprpaper. |
-| `rofi_waybar_timer` | Start, pause, cancel, or snooze a timer shown in Waybar. |
 | `start-dev-server.sh` | Detect a JS project package manager and start its dev server, with Herdr/tmux splits for Convex. |
 | `system-cleanup.sh` | Run routine Arch/cache cleanup. |
 | `t3code-wt-switcher.sh` | Pick and cd into a t3 worktree for the current git project. |
 | `tmux_sessionizer.sh` | Pick a folder with fzf and switch to or create a tmux session for it. From [tmux-sessionizer](https://github.com/ThePrimeagen/.dotfiles/blob/master/bin/.local/scripts/tmux-sessionizer). |
 | `toggle_mic.sh` | Toggle the default microphone mute state and output Waybar status JSON. |
-| `waybar_workspace_windows.sh` | Show open windows for the active Hyprland workspace in Waybar. |
 | `wifi-menu` | Open `networkmanager_dmenu` via Rofi for Wi-Fi selection. |
 | `wtc.sh` | Create/manage git worktrees. |

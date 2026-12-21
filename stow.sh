@@ -5,6 +5,7 @@ cd "$(dirname "$0")"
 
 SHARED=(
   appearance
+  dms
   fastfetch
   ghostty
   git
@@ -24,14 +25,12 @@ SHARED=(
 )
 
 PC=(
-  dms
   pc
   waywall
 )
 
 LAPTOP=(
-  dunst
-  waybar
+  laptop
 )
 
 case "${1:-}" in

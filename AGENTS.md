@@ -27,7 +27,7 @@ metapac sync
 ~/.dotfiles/stow.sh laptop
 ```
 
-Machine-specific Stow packages live in `pc/` (desktop-only launchers and systemd overrides) alongside `dms/`, `waywall/`, `wl-kbptr/` for PC and `dunst/`, `waybar/` for laptop. Because Stow uses symlinks directly into `~/.dotfiles`, edits take effect immediately.
+Both machines use DMS. The laptop package supplies DMS idle settings and Minimal styling. Desktop-only launchers live in `pc/`, alongside `waywall/` for the PC. Retired desktop configs live in `.other/`. Stow links the active configs into the home directory.
 
 ## Neovim
 

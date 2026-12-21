@@ -1,14 +1,10 @@
 [arch]
 packages = [
-  "cliphist",
+  "dux-shell",
   "grim",
-  "hypridle",
   "hyprland",
-  "hyprlock",
-  "hyprpaper",
   "hyprpicker",
   "hyprshot",
-  "hyprsunset",
   "libnotify",
   "playerctl",
   "networkmanager-dmenu",

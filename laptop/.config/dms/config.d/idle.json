@@ -1,0 +1,11 @@
+{
+  "acLockTimeout": 60,
+  "acMonitorTimeout": 120,
+  "acSuspendTimeout": 600,
+  "batteryLockTimeout": 60,
+  "batteryMonitorTimeout": 30,
+  "batterySuspendTimeout": 120,
+  "lockBeforeSuspend": true,
+  "loginctlLockIntegration": true,
+  "keepAwakeBlocksSleep": true
+}

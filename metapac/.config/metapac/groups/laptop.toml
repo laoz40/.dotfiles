@@ -3,12 +3,10 @@ packages = [
   "bluez",
   "bluez-utils",
   "brightnessctl",
-  "dunst",
   "intel-media-driver",
   "mesa",
   "pass",
   "powertop",
   "tlp",
   "vulkan-intel",
-  "waybar",
 ]

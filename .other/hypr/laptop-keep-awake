@@ -2,6 +2,7 @@
 set -euo pipefail
 
 unit=laptop-keep-awake.service
+idle_reason="Laptop keep-awake"
 
 notify() {
     notify-send -a 'Laptop keep-awake' 'Laptop keep-awake' "$1" || true
@@ -19,21 +20,16 @@ enabled() {
 
 panel() {
     hyprctl dispatch "hl.dsp.dpms({action = \"$1\", monitor = \"eDP-1\"})" >/dev/null
-    # Lid events need not count as user activity for hypridle. Its dimming
-    # listener can leave the backlight at zero even after DPMS wakes the panel.
-    if [[ $1 == on ]] && command -v brightnessctl >/dev/null; then
-        local current maximum
-        current=$(brightnessctl get) || return 0
-        maximum=$(brightnessctl max) || return 0
-        if (( current * 100 < maximum )); then
-            brightnessctl -r >/dev/null || true
-            current=$(brightnessctl get) || return 0
-            if (( current * 100 < maximum )); then
-                brightnessctl set 10% >/dev/null || true
-            fi
-        fi
-    fi
 }
+
+if [[ ${1:-} == _release ]]; then
+    if [[ $(dms ipc call inhibit reason 2>/dev/null) == "Current reason: $idle_reason" ]]; then
+        dms ipc call inhibit disable >/dev/null
+        dms ipc call inhibit reason "Keep system awake" >/dev/null
+    fi
+    panel on
+    exit 0
+fi
 
 # systemd-inhibit clears NOTIFY_SOCKET, so pass it explicitly to its child.
 if [[ ${1:-} == _start ]]; then
@@ -45,9 +41,17 @@ fi
 # systemd-inhibit starts this only after acquiring the lid inhibitor. Type=notify
 # makes systemd-run wait for this readiness signal before reporting success.
 if [[ ${1:-} == _hold ]]; then
+    idle_status=$(dms ipc call inhibit status)
+    case "$idle_status" in
+        "Idle inhibit is disabled")
+            dms ipc call inhibit reason "$idle_reason" >/dev/null
+            [[ $(dms ipc call inhibit enable) == "Idle inhibit is enabled indefinitely" ]] || exit 1
+            ;;
+        "Idle inhibit is enabled"*) ;;
+        *) exit 1 ;;
+    esac
     NOTIFY_SOCKET=$2 systemd-notify --ready
-    # This session starts Hyprland directly, without graphical-session.target.
-    # Release the inhibitor on logout even if the user manager stays running.
+    # Release the lid inhibitor when the Hyprland session exits.
     while hyprctl monitors >/dev/null 2>&1; do
         sleep 15 &
         wait $!
@@ -57,7 +61,7 @@ fi
 
 action=${1:-toggle}
 case "$action" in
-    toggle|on|off|status|idle-suspend|lid-close|lid-open) ;;
+    toggle|on|off|status|lid-close|lid-open) ;;
     *) printf 'Usage: %s [toggle|on|off|status]\n' "$0" >&2; exit 2 ;;
 esac
 
@@ -69,10 +73,6 @@ flock 9
 case "$action" in
     status)
         if enabled; then echo on; else echo off; fi
-        exit 0
-        ;;
-    idle-suspend)
-        if ! enabled; then systemctl suspend; fi
         exit 0
         ;;
     lid-close)
@@ -106,16 +106,16 @@ if ! enabled; then
     [[ -n ${HYPRLAND_INSTANCE_SIGNATURE:-} ]] || fail 'Run this inside Hyprland.'
     hyprctl monitors >/dev/null || fail 'Cannot reach Hyprland.'
     self=$(readlink -f -- "$0")
-    # No sleep inhibitor: manual suspend and hypridle's pre-sleep lock still work.
+    # Manual suspend remains available.
     if ! systemd-run --user --quiet --collect --unit="$unit" \
         --property=Type=notify --property=NotifyAccess=all \
         --property=TimeoutStartSec=10 \
-        --property="ExecStopPost=$(command -v hyprctl) dispatch 'hl.dsp.dpms({action = \"on\", monitor = \"eDP-1\"})'" \
+        --property="ExecStopPost=$self _release" \
         --setenv="HYPRLAND_INSTANCE_SIGNATURE=$HYPRLAND_INSTANCE_SIGNATURE" \
         --setenv="PATH=$PATH" \
         "$self" _start 9>&-; then
         systemctl --user stop "$unit" 2>/dev/null || true
-        fail 'Could not acquire the lid inhibitor. Keep-awake was not enabled.'
+        fail 'Could not acquire the lid and DMS idle inhibitors. Keep-awake was not enabled.'
     fi
 fi
 notify 'Enabled. Lid and idle suspension blocked; manual suspend is available.'

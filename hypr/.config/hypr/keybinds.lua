@@ -75,7 +75,6 @@ hl.bind("SUPER + SHIFT + T", if_slurp_inactive("exec ocr-screenshot.sh"))
 -- Hyprpicker.
 hl.bind("SUPER + C", hl.dsp.exec_cmd("hyprpicker -a"))
 
--- Waybar module launchers.
 hl.bind("SUPER + SHIFT + A", hl.dsp.exec_cmd("pavucontrol"))
 hl.bind("SUPER + SHIFT + N", hl.dsp.exec_cmd("wifi-menu"))
 
@@ -83,21 +82,17 @@ hl.bind("SUPER + SHIFT + N", hl.dsp.exec_cmd("wifi-menu"))
 hl.bind("CTRL + ALT + D", hl.dsp.exec_cmd("hex dictation toggle"), { description = "Hex dictation" })
 
 -- Launchers.
-hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("rofi -show drun"))
 hl.bind("SUPER + period", hl.dsp.exec_cmd("rofi -show emoji"))
-hl.bind("SUPER + T", hl.dsp.exec_cmd("~/.local/bin/rofi_waybar_timer/rofi_waybar_timer.sh"))
 hl.bind("SUPER + M", hl.dsp.exec_cmd("rofi -show calc -modi calc -no-show-match -no-sort"))
 hl.bind("SUPER + D", hl.dsp.exec_cmd("rofi_define.sh"))
 hl.bind("SUPER + delete", hl.dsp.exec_cmd("rofi-process-killer.sh"))
-hl.bind("SUPER + SHIFT + W", hl.dsp.exec_cmd("rofi_wallpaper.sh get_random"))
 
--- Toggle waybar.
-hl.bind(mainMod .. " + W", hl.dsp.exec_cmd([[pkill -SIGUSR1 -x 'waybar|\.waybar-wrapped']]))
-
--- Switch Hyprland visual profiles.
-hl.bind("CTRL + SUPER + 1", hl.dsp.exec_cmd("hypr-profile-toggle.sh main"))
-hl.bind("CTRL + SUPER + 2", hl.dsp.exec_cmd("hypr-profile-toggle.sh minimal"))
-hl.bind("CTRL + SUPER + 3", hl.dsp.exec_cmd("hypr-profile-toggle.sh sharp"))
+-- Switch desktop visual profiles.
+if not require("profile").fixed then
+	hl.bind("CTRL + SUPER + 1", hl.dsp.exec_cmd("hypr-profile-toggle.sh rounded"))
+	hl.bind("CTRL + SUPER + 2", hl.dsp.exec_cmd("hypr-profile-toggle.sh minimal"))
+	hl.bind("CTRL + SUPER + 3", hl.dsp.exec_cmd("hypr-profile-toggle.sh sharp"))
+end
 
 -- App shortcuts.
 hl.bind("SUPER + 2", function()
@@ -129,13 +124,9 @@ hl.bind(
 	hl.dsp.exec_cmd("sh -c 'pgrep -x wl-kbptr >/dev/null || exec wl-kbptr'")
 )
 
-return function(is_laptop)
-	if is_laptop then
-		hl.bind("CTRL + SUPER + L", hl.dsp.exec_cmd("laptop-keep-awake"))
-		hl.bind("switch:on:Lid Switch", hl.dsp.exec_cmd("laptop-keep-awake lid-close"), { locked = true })
-		hl.bind("switch:off:Lid Switch", hl.dsp.exec_cmd("laptop-keep-awake lid-open"), { locked = true })
-	end
-	hl.bind("SUPER + W", hl.dsp.exec_cmd(is_laptop and "rofi_wallpaper.sh" or "dms ipc call wallpaperCarousel toggle"))
-	hl.bind("SUPER + V", hl.dsp.exec_cmd(is_laptop and "rofi_cliphist.sh" or "dms ipc call clipboard toggle"))
-	hl.bind("SUPER + P", hl.dsp.exec_cmd(is_laptop and "rofi_power_menu.sh" or "dms ipc call powermenu toggle"))
-end
+-- DMS shortcuts shared by both machines.
+hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("dms ipc call launcher toggle"))
+hl.bind("SUPER + W", hl.dsp.exec_cmd("dms ipc call dash toggle wallpaper"))
+hl.bind("SUPER + SHIFT + W", hl.dsp.exec_cmd("dms ipc call wallpaper next"))
+hl.bind("SUPER + V", hl.dsp.exec_cmd("dms ipc call clipboard toggle"))
+hl.bind("SUPER + P", hl.dsp.exec_cmd("dms ipc call powermenu toggle"))

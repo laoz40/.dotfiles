@@ -39,7 +39,7 @@ local other_monitor = "HDMI-A-1"
 -- env for compatibility for now
 hl.env("MONITOR", main_monitor)
 
-require("keybinds")(main_monitor == "eDP-1")
+require("keybinds")
 
 hl.monitor({
 	output = main_monitor,
@@ -101,10 +101,6 @@ hl.device({
 local autostart = {
 	"launch-zen-with-mouse-buttons.py",
 
-	-- cliphist
-	"wl-paste --type text --watch cliphist store",
-	"wl-paste --type image --watch cliphist store",
-
 	-- keyring
 	"dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY XDG_SESSION_TYPE XDG_CURRENT_DESKTOP HYPRLAND_INSTANCE_SIGNATURE MONITOR && if [ -f \"$HOME/.config/systemd/user/t3code.service\" ]; then systemctl --user start t3code.service; fi",
 	"gnome-keyring-daemon --start --components=secrets",
@@ -119,15 +115,6 @@ local desktop_autostart = {
 	"steam -silent",
 }
 
-local laptop_autostart = {
-	"dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY && systemctl --user start dunst.service",
-	"waybar",
-	"hyprpaper",
-	"sleep 1 && rofi_wallpaper.sh get_random",
-	"hypridle",
-	"hyprsunset",
-}
-
 hl.on("hyprland.start", function()
 	for _, command in ipairs(autostart) do
 		hl.exec_cmd(command)
@@ -135,10 +122,6 @@ hl.on("hyprland.start", function()
 
 	if main_monitor == "DP-3" then
 		for _, command in ipairs(desktop_autostart) do
-			hl.exec_cmd(command)
-		end
-	elseif main_monitor == "eDP-1" then
-		for _, command in ipairs(laptop_autostart) do
 			hl.exec_cmd(command)
 		end
 	end
@@ -156,8 +139,10 @@ hl.env("XCURSOR_SIZE", "20")
 
 hl.env("MOZ_ENABLE_WAYLAND", "1")
 
-hl.env("LIBVA_DRIVER_NAME", "nvidia")
-hl.env("__GLX_VENDOR_LIBRARY_NAME", "nvidia")
+if main_monitor == "DP-3" then
+	hl.env("LIBVA_DRIVER_NAME", "nvidia")
+	hl.env("__GLX_VENDOR_LIBRARY_NAME", "nvidia")
+	hl.env("GBM_BACKEND", "nvidia-drm")
+end
 hl.env("XDG_SESSION_TYPE", "wayland")
-hl.env("GBM_BACKEND", "nvidia-drm")
 hl.env("WAYLAND_DISPLAY", "wayland-1")

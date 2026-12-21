@@ -12,7 +12,9 @@ local function read_first_line(path)
 end
 
 M.state_file = (os.getenv("XDG_CACHE_HOME") or (os.getenv("HOME") .. "/.cache")) .. "/hyprland-profile"
-M.current = read_first_line(M.state_file) or os.getenv("HYPRLAND_PROFILE") or "main"
+local config_dir = (os.getenv("XDG_CONFIG_HOME") or (os.getenv("HOME") .. "/.config")) .. "/hypr"
+M.fixed = read_first_line(config_dir .. "/fixed-profile")
+M.current = M.fixed or read_first_line(M.state_file) or os.getenv("HYPRLAND_PROFILE") or "main"
 
 function M.is_minimal()
   return M.current == "minimal"

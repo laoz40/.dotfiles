@@ -151,19 +151,3 @@ hl.layer_rule({
 	animation = "slide bottom",
 	blur = true,
 })
-
-hl.layer_rule({
-	name = "dunst",
-	match = { namespace = "notifications" },
-	animation = "slide right",
-})
-
-hl.layer_rule({
-	name = "waybar",
-	match = { namespace = "waybar" },
-	animation = "slide top",
-	no_anim = false,
-	blur = true,
-	blur_popups = true,
-	ignore_alpha = 0.4,
-})
