@@ -37,7 +37,12 @@ LAPTOP=(
 case "${1:-}" in
   pc)     PKGS=("${SHARED[@]}" "${PC[@]}") ;;
   laptop)
-    python3 scripts/generate-laptop-dms.py
+    # DMS writes active appearance settings here so profile switches stay local.
+    laptop_appearance=laptop/.config/dms/config.d/minimal.json
+    if [[ ! -e "$laptop_appearance" ]]; then
+      jq -e '.settings' laptop/.config/dms/profiles/laptop/profile.json > "$laptop_appearance.tmp"
+      mv -- "$laptop_appearance.tmp" "$laptop_appearance"
+    fi
     PKGS=("${SHARED[@]}" "${LAPTOP[@]}")
     ;;
   *)

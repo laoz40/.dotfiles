@@ -91,6 +91,9 @@ hl.bind("SUPER + delete", hl.dsp.exec_cmd("rofi-process-killer.sh"))
 hl.bind("CTRL + SUPER + 1", hl.dsp.exec_cmd("hypr-profile-toggle.sh rounded"))
 hl.bind("CTRL + SUPER + 2", hl.dsp.exec_cmd("hypr-profile-toggle.sh minimal"))
 hl.bind("CTRL + SUPER + 3", hl.dsp.exec_cmd("hypr-profile-toggle.sh sharp"))
+if require("profile").is_laptop then
+	hl.bind("CTRL + SUPER + 4", hl.dsp.exec_cmd("hypr-profile-toggle.sh laptop"))
+end
 
 -- App shortcuts.
 hl.bind("SUPER + 2", function()

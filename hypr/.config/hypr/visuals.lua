@@ -4,8 +4,8 @@ local styles = {
   sharp = { gaps_in = 2, gaps_out = { top = 16, right = 6, bottom = 6, left = 6 }, border_size = 2, rounding = 0 },
   minimal = { gaps_in = 0, gaps_out = 0, border_size = 0, rounding = 0 },
 }
-local style = styles[profile.current] or styles.rounded
 local minimal = profile.is_minimal()
+local style = minimal and styles.minimal or styles[profile.current] or styles.rounded
 
 hl.config({
   general = {

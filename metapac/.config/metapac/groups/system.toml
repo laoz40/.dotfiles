@@ -26,7 +26,6 @@ packages = [
   "pipewire-alsa",
   "pipewire-jack",
   "pipewire-pulse",
-  "python",
   "ripgrep",
   "stow",
   "tailscale",

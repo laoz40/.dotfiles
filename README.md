@@ -23,40 +23,14 @@ git clone https://github.com/laoz40/.dotfiles.git ~/.dotfiles
 cd ~/.dotfiles
 ```
 
-Install packages declaratively with [metapac](https://github.com/ripytide/metapac) using the groups in [`metapac/.config/metapac/groups/`](./metapac/.config/metapac/groups/):
+Install packages and link the dotfiles:
 
 ```bash
 metapac sync
+./stow.sh laptop  # use ./stow.sh pc on the desktop
 ```
 
-Link the dotfiles into `$HOME` with GNU Stow:
-
-```bash
-./stow.sh pc
-# or
-./stow.sh laptop
-```
-
-On either machine, switch the DMS and Hyprland visual profile with `Ctrl+Super+1` (Rounded), `Ctrl+Super+2` (Minimal), or `Ctrl+Super+3` (Sharp).
-
-DMS starts with the Hyprland 0.57+ user session on both machines. When migrating the laptop, run `metapac sync` and `./stow.sh laptop`, then log out and back in so the old session processes exit and the DMS service starts. The laptop defaults to Minimal styling and remembers the selected profile. Keep Awake is available in the DMS GUI. The previous Waybar, Dunst, Hyprlock, Hypridle, Hyprpaper, and Hyprsunset configs and their unused scripts are under [`.other/`](./.other).
-
-Edit the shared DMS bar and Control Center layout in [`settings.json`](dms/.config/dms/settings.json).
-Running `./stow.sh laptop` regenerates the laptop layouts and profiles from that file.
-The generated layouts add the battery and Bluetooth widgets and omit the desktop GPU widget.
-Direct edits to generated layouts, including edits DMS saves there from its UI, are replaced the next time you run `./stow.sh laptop`.
-
-## Packages
-
-All packages are declared in [`metapac/.config/metapac/groups/`](./metapac/.config/metapac/groups/) (notes for specific packages live as comments inside those files):
-
-- [`base.toml`](./metapac/.config/metapac/groups/base.toml) — Core desktop apps & Flatpaks (Ghostty, Zen Browser, Yazi, Obsidian, Vesktop, Spotify, etc.)
-- [`dev.toml`](./metapac/.config/metapac/groups/dev.toml) — Editors, git tools, runtimes & CLIs (Neovim, Lazygit, Bun, pnpm, Pi, etc.)
-- [`hyprland.toml`](./metapac/.config/metapac/groups/hyprland.toml) — Hyprland, DMS, Rofi, and screenshot/OCR utilities
-- [`system.toml`](./metapac/.config/metapac/groups/system.toml) — Audio, Bluetooth, fonts, themes, Zsh plugins, and system tools
-- [`gaming.toml`](./metapac/.config/metapac/groups/gaming.toml) — Gaming & Minecraft/Waywall tools
-- [`pc.toml`](./metapac/.config/metapac/groups/pc.toml) — Desktop-only packages (NVIDIA drivers and tools)
-- [`laptop.toml`](./metapac/.config/metapac/groups/laptop.toml) — Laptop-only packages (Intel drivers and power tools)
+`Ctrl+Super+1`–`3` select Rounded, Minimal, and Sharp. On the laptop, `Ctrl+Super+4` selects Laptop, the default theme.
 
 Manual / optional extras:
 - [Betterfox](https://github.com/yokoffing/BetterFox) for Zen Browser
@@ -106,7 +80,7 @@ sudo systemctl restart grub-btrfsd
 | Script | What it does |
 | --- | --- |
 | `herdr-sessionizer.sh` | Pick a folder with fzf and focus or create a Herdr workspace for it. |
-| `hypr-profile-toggle.sh` | Switch Hyprland and desktop appearance profiles; accepts `main`, `minimal`, or `sharp`. |
+| `hypr-profile-toggle.sh` | Switch Hyprland and desktop appearance profiles; accepts `rounded`, `minimal`, `sharp`, or `laptop`. |
 | `launch-zen-with-mouse-buttons.py` | Open Zen Browser when left, right, and middle mouse buttons are held together. |
 | `ocr-screenshot.sh` | Select a screen region, OCR it with Tesseract, and copy the text to the clipboard. From [Screen-Text-Reader](https://github.com/TheBrightSoul/Screen-Text-Reader). |
 | `privacy_dots.sh` | Report microphone, camera, location, and screen-share status for privacy indicators. From [privacy-dots](https://github.com/alvaniss/privacy-dots). |

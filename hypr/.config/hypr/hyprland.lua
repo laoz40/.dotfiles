@@ -1,7 +1,3 @@
-require("visuals")
-require("windowrules")
-require("waywall")
-
 -- Monitors
 
 local function read_file(path)
@@ -35,6 +31,11 @@ local function detect_main_monitor()
 end
 
 local main_monitor = detect_main_monitor()
+require("profile").init(main_monitor == "eDP-1")
+require("visuals")
+require("windowrules")
+require("waywall")
+
 local other_monitor = "HDMI-A-1"
 -- env for compatibility for now
 hl.env("MONITOR", main_monitor)
