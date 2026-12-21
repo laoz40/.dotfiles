@@ -19,6 +19,7 @@ SHARED=(
   pi
   rofi
   shell-scripts
+  wallpapers
   yazi
   zed
   zsh
@@ -52,3 +53,13 @@ esac
 shift
 
 stow -R -t "$HOME" "$@" "${PKGS[@]}"
+
+# Hardlink skills instead of symlinking so agents like Codex (which ignore
+# symlinked SKILL.md files) pick them up while staying in sync with dotfiles
+# and leaving app-managed skills in ~/.agents/skills untouched.
+mkdir -p "$HOME/.agents/skills"
+for skill_dir in skills/.agents/skills/*/; do
+  [[ -d "$skill_dir" ]] || continue
+  skill_name="$(basename "$skill_dir")"
+  cp -alT --remove-destination "$skill_dir" "$HOME/.agents/skills/$skill_name"
+done
