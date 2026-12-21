@@ -88,11 +88,9 @@ hl.bind("SUPER + D", hl.dsp.exec_cmd("rofi_define.sh"))
 hl.bind("SUPER + delete", hl.dsp.exec_cmd("rofi-process-killer.sh"))
 
 -- Switch desktop visual profiles.
-if not require("profile").fixed then
-	hl.bind("CTRL + SUPER + 1", hl.dsp.exec_cmd("hypr-profile-toggle.sh rounded"))
-	hl.bind("CTRL + SUPER + 2", hl.dsp.exec_cmd("hypr-profile-toggle.sh minimal"))
-	hl.bind("CTRL + SUPER + 3", hl.dsp.exec_cmd("hypr-profile-toggle.sh sharp"))
-end
+hl.bind("CTRL + SUPER + 1", hl.dsp.exec_cmd("hypr-profile-toggle.sh rounded"))
+hl.bind("CTRL + SUPER + 2", hl.dsp.exec_cmd("hypr-profile-toggle.sh minimal"))
+hl.bind("CTRL + SUPER + 3", hl.dsp.exec_cmd("hypr-profile-toggle.sh sharp"))
 
 -- App shortcuts.
 hl.bind("SUPER + 2", function()

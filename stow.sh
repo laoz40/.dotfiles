@@ -36,7 +36,10 @@ LAPTOP=(
 
 case "${1:-}" in
   pc)     PKGS=("${SHARED[@]}" "${PC[@]}") ;;
-  laptop) PKGS=("${SHARED[@]}" "${LAPTOP[@]}") ;;
+  laptop)
+    python3 scripts/generate-laptop-dms.py
+    PKGS=("${SHARED[@]}" "${LAPTOP[@]}")
+    ;;
   *)
     echo "Usage: $0 <pc|laptop> [extra stow args...]" >&2
     exit 1

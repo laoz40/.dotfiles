@@ -37,9 +37,14 @@ Link the dotfiles into `$HOME` with GNU Stow:
 ./stow.sh laptop
 ```
 
-On the desktop, switch the DMS and Hyprland visual profile with `Ctrl+Super+1` (Rounded), `Ctrl+Super+2` (Minimal), or `Ctrl+Super+3` (Sharp).
+On either machine, switch the DMS and Hyprland visual profile with `Ctrl+Super+1` (Rounded), `Ctrl+Super+2` (Minimal), or `Ctrl+Super+3` (Sharp).
 
-DMS starts with the Hyprland 0.57+ user session on both machines. When migrating the laptop, run `metapac sync` and `./stow.sh laptop`, then log out and back in so the old session processes exit and the DMS service starts. The laptop starts with Minimal styling and exposes Keep Awake in the DMS GUI. The previous Waybar, Dunst, Hyprlock, Hypridle, Hyprpaper, and Hyprsunset configs and their unused scripts are under [`.other/`](./.other).
+DMS starts with the Hyprland 0.57+ user session on both machines. When migrating the laptop, run `metapac sync` and `./stow.sh laptop`, then log out and back in so the old session processes exit and the DMS service starts. The laptop defaults to Minimal styling and remembers the selected profile. Keep Awake is available in the DMS GUI. The previous Waybar, Dunst, Hyprlock, Hypridle, Hyprpaper, and Hyprsunset configs and their unused scripts are under [`.other/`](./.other).
+
+Edit the shared DMS bar and Control Center layout in [`settings.json`](dms/.config/dms/settings.json).
+Running `./stow.sh laptop` regenerates the laptop layouts and profiles from that file.
+The generated layouts add the battery and Bluetooth widgets and omit the desktop GPU widget.
+Direct edits to generated layouts, including edits DMS saves there from its UI, are replaced the next time you run `./stow.sh laptop`.
 
 ## Packages
 
