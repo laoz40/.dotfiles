@@ -19,7 +19,6 @@ SHARED=(
   pi
   rofi
   shell-scripts
-  tmux
   yazi
   zed
   zsh
