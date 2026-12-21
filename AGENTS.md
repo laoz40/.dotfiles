@@ -29,6 +29,8 @@ metapac sync
 
 Both machines use DMS. The laptop package supplies DMS idle settings and Minimal styling. Desktop-only launchers live in `pc/`, alongside `waywall/` for the PC. Retired desktop configs live in `.other/`. Stow links the active configs into the home directory.
 
+When asked to add or back up anything from the home directory in this repo, put it in a Stow package that mirrors its intended path under `$HOME`. This applies to configs, scripts, assets, and application data such as vocabularies. Make sure the package is registered in `stow.sh` for the applicable profiles and verify the Stow link.
+
 ## Neovim
 
 Using nvim 0.12+, which has native plugin manager vim.pack()
